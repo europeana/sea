@@ -98,7 +98,7 @@ export async function fetchCountries(): Promise<CountryEntry[]> {
   return countries;
 }
 
-export async function writeLangFiles(countries: CountryEntry[]): Promise<void> {
+export function writeLangFiles(countries: CountryEntry[]): void {
   const langData = LANGUAGE_CODES.reduce(
     (memo, lang) => {
       memo[lang] = {};
