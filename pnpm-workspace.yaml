@@ -39,7 +39,7 @@ catalogs:
   nuxt3:
     "@nuxt/test-utils": 3.23.0
     "@nuxtjs/i18n": 9.5.6
-    "@nuxtjs/storybook": 10.0.3
+    "@nuxtjs/storybook": 10.0.4
     nuxt: 3.21.11
   rollup4:
     "@rollup/plugin-json": "6.1.0"
@@ -52,7 +52,7 @@ catalogs:
     typescript: 5.9.3
   types:
     "@types/morgan": "1.9.10"
-    "@types/node": 26.6.6
+    "@types/node": 26.6.11
     "@types/readable-stream": 4.0.25
     "@types/turndown": "5.0.6"
   vite7:

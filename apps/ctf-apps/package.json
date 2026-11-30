@@ -24,7 +24,7 @@
     "nuxt": "catalog:nuxt3",
     "sass-embedded": "1.108.2",
     "vue": "catalog:vue3",
-    "vue-router": "5.5.1"
+    "vue-router": "5.5.3"
   },
   "dependencies": {
     "@contentful/app-sdk": "catalog:contentful"
