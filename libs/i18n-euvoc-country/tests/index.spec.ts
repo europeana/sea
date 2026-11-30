@@ -1,6 +1,11 @@
-import { describe, expect, it } from "vitest";
-import { I18N_EUVOC_COUNTRY } from "../src/index.js";
-import { LANGUAGE_CODES } from "../src/codes.js";
+import { describe, expect, expectTypeOf, it } from "vitest";
+import {
+  COUNTRY_CODES,
+  I18N_EUVOC_COUNTRY,
+  LANGUAGE_CODES,
+  type CountryCode,
+  type LanguageCode,
+} from "../src/index.js";
 
 describe("@europeana/i18n-euvoc-country", () => {
   it("exports all 25 expected EU language codes", () => {
@@ -8,6 +13,33 @@ describe("@europeana/i18n-euvoc-country", () => {
     expect(LANGUAGE_CODES).toContain("en");
     expect(LANGUAGE_CODES).toContain("fr");
     expect(LANGUAGE_CODES).toContain("de");
+    expectTypeOf<LanguageCode>().toEqualTypeOf<
+      (typeof LANGUAGE_CODES)[number]
+    >();
+  });
+
+  it("exports COUNTRY_CODES and CountryCode matching the English dictionary keys", () => {
+    expect(COUNTRY_CODES).toEqual(Object.keys(I18N_EUVOC_COUNTRY.en));
+    expect(COUNTRY_CODES.length).toBeGreaterThan(0);
+    expect(new Set(COUNTRY_CODES).size).toBe(COUNTRY_CODES.length);
+    expectTypeOf(COUNTRY_CODES).toEqualTypeOf<CountryCode[]>();
+
+    for (const countryCode of COUNTRY_CODES) {
+      expect(countryCode).toMatch(/^[A-Z]{3}$/);
+    }
+
+    const coreCodes: CountryCode[] = [
+      "BEL",
+      "DEU",
+      "ESP",
+      "EUR",
+      "FRA",
+      "GBR",
+      "ITA",
+      "NLD",
+      "POL",
+    ];
+    expect(COUNTRY_CODES).toEqual(expect.arrayContaining(coreCodes));
   });
 
   it("includes every language inside the I18N_EUVOC_COUNTRY map", () => {
@@ -33,22 +65,22 @@ describe("@europeana/i18n-euvoc-country", () => {
     }
   });
 
-  it("only contains valid country keys that exist in English", () => {
-    const enKeys = new Set(Object.keys(I18N_EUVOC_COUNTRY.en));
+  it("only contains valid country keys that exist in COUNTRY_CODES", () => {
+    const validCodes = new Set<string>(COUNTRY_CODES);
 
     for (const code of LANGUAGE_CODES) {
       const langKeys = Object.keys(I18N_EUVOC_COUNTRY[code]);
-      const unexpectedKeys = langKeys.filter((key) => !enKeys.has(key));
+      const unexpectedKeys = langKeys.filter((key) => !validCodes.has(key));
 
       expect(
         unexpectedKeys,
-        `${code}.json has keys not present in en.json: ${unexpectedKeys.join(", ")}`,
+        `${code}.json has keys not present in COUNTRY_CODES: ${unexpectedKeys.join(", ")}`,
       ).toEqual([]);
     }
   });
 
   it("includes core country and EU codes across all languages", () => {
-    const coreCodes = [
+    const coreCodes: CountryCode[] = [
       "BEL",
       "DEU",
       "ESP",
@@ -63,9 +95,7 @@ describe("@europeana/i18n-euvoc-country", () => {
     for (const code of LANGUAGE_CODES) {
       for (const countryCode of coreCodes) {
         expect(
-          I18N_EUVOC_COUNTRY[code][
-            countryCode as keyof typeof I18N_EUVOC_COUNTRY.en
-          ],
+          I18N_EUVOC_COUNTRY[code][countryCode],
           `${code}.json is missing ${countryCode}`,
         ).toBeDefined();
       }

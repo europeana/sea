@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { writeFileSync } from "node:fs";
-import { LANGUAGE_CODES } from "../src/codes.js";
+import { LANGUAGE_CODES } from "../src/index.js";
 import {
   fetchCountries,
   writeLangFiles,

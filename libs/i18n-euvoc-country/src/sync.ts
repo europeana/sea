@@ -1,7 +1,7 @@
 import { fileURLToPath, URL } from "node:url";
 import { writeFileSync } from "node:fs";
 
-import { LANGUAGE_CODES, type LanguageCode } from "./codes.js";
+import { LANGUAGE_CODES, type LanguageCode } from "./index.js";
 
 const endpoint = "https://publications.europa.eu/webapi/rdf/sparql";
 
