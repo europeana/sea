@@ -24,39 +24,9 @@ import sk from "../lang/sk.json";
 import sl from "../lang/sl.json";
 import sv from "../lang/sv.json";
 
-import { LANGUAGE_CODES, type LanguageCode } from "./codes.js";
+export { LANGUAGE_CODES, type LanguageCode } from "./codes.js";
 
-export { LANGUAGE_CODES, type LanguageCode };
-
-export const languages = {
-  bg,
-  cs,
-  da,
-  de,
-  el,
-  en,
-  es,
-  et,
-  eu,
-  fi,
-  fr,
-  ga,
-  hr,
-  hu,
-  it,
-  lt,
-  lv,
-  mt,
-  nl,
-  pl,
-  pt,
-  ro,
-  sk,
-  sl,
-  sv,
-};
-
-export {
+export const I18N_EUVOC_COUNTRY = {
   bg,
   cs,
   da,

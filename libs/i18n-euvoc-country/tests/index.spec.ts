@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import * as i18n from "../src/index.js";
-import { languages } from "../src/index.js";
+import { I18N_EUVOC_COUNTRY } from "../src/index.js";
 import { LANGUAGE_CODES } from "../src/codes.js";
 
 describe("@europeana/i18n-euvoc-country", () => {
@@ -11,19 +10,17 @@ describe("@europeana/i18n-euvoc-country", () => {
     expect(LANGUAGE_CODES).toContain("de");
   });
 
-  it("exports each language individually and inside the languages map", () => {
-    const moduleExports = i18n as Record<string, unknown>;
+  it("includes every language inside the I18N_EUVOC_COUNTRY map", () => {
+    expect(Object.keys(I18N_EUVOC_COUNTRY)).toHaveLength(LANGUAGE_CODES.length);
 
     for (const code of LANGUAGE_CODES) {
-      expect(moduleExports[code]).toBeDefined();
-      expect(languages[code]).toBeDefined();
-      expect(moduleExports[code]).toBe(languages[code]);
+      expect(I18N_EUVOC_COUNTRY[code]).toBeDefined();
     }
   });
 
   it("uses 3-letter uppercase country/territory codes across all dictionaries", () => {
     for (const code of LANGUAGE_CODES) {
-      const dictionary = languages[code];
+      const dictionary = I18N_EUVOC_COUNTRY[code];
       const keys = Object.keys(dictionary);
 
       expect(keys.length).toBeGreaterThan(0);
@@ -37,10 +34,10 @@ describe("@europeana/i18n-euvoc-country", () => {
   });
 
   it("only contains valid country keys that exist in English", () => {
-    const enKeys = new Set(Object.keys(languages.en));
+    const enKeys = new Set(Object.keys(I18N_EUVOC_COUNTRY.en));
 
     for (const code of LANGUAGE_CODES) {
-      const langKeys = Object.keys(languages[code]);
+      const langKeys = Object.keys(I18N_EUVOC_COUNTRY[code]);
       const unexpectedKeys = langKeys.filter((key) => !enKeys.has(key));
 
       expect(
@@ -66,7 +63,9 @@ describe("@europeana/i18n-euvoc-country", () => {
     for (const code of LANGUAGE_CODES) {
       for (const countryCode of coreCodes) {
         expect(
-          languages[code][countryCode as keyof typeof languages.en],
+          I18N_EUVOC_COUNTRY[code][
+            countryCode as keyof typeof I18N_EUVOC_COUNTRY.en
+          ],
           `${code}.json is missing ${countryCode}`,
         ).toBeDefined();
       }
@@ -75,7 +74,7 @@ describe("@europeana/i18n-euvoc-country", () => {
 
   it("has non-empty string values for all country entries", () => {
     for (const code of LANGUAGE_CODES) {
-      const dictionary = languages[code];
+      const dictionary = I18N_EUVOC_COUNTRY[code];
 
       for (const [countryCode, label] of Object.entries(dictionary)) {
         expect(typeof label, `${code}.${countryCode} should be a string`).toBe(
@@ -90,13 +89,13 @@ describe("@europeana/i18n-euvoc-country", () => {
   });
 
   it("returns expected English and localized country labels", () => {
-    expect(languages.en.BEL).toBe("Belgium");
-    expect(languages.en.EUR).toBe("European Union");
-    expect(languages.en.GBR).toBe("United Kingdom");
-    expect(languages.en.NLD).toBe("Netherlands");
+    expect(I18N_EUVOC_COUNTRY.en.BEL).toBe("Belgium");
+    expect(I18N_EUVOC_COUNTRY.en.EUR).toBe("European Union");
+    expect(I18N_EUVOC_COUNTRY.en.GBR).toBe("United Kingdom");
+    expect(I18N_EUVOC_COUNTRY.en.NLD).toBe("Netherlands");
 
-    expect(languages.fr.FRA).toBe("France");
-    expect(languages.de.DEU).toBe("Deutschland");
-    expect(languages.nl.NLD).toBe("Nederland");
+    expect(I18N_EUVOC_COUNTRY.fr.FRA).toBe("France");
+    expect(I18N_EUVOC_COUNTRY.de.DEU).toBe("Deutschland");
+    expect(I18N_EUVOC_COUNTRY.nl.NLD).toBe("Nederland");
   });
 });
