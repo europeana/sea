@@ -54,11 +54,14 @@ export const LANGUAGE_CODES = [
 
 export type LanguageCode = (typeof LANGUAGE_CODES)[number];
 
-export type CountryCode = keyof typeof en;
+export const COUNTRY_CODES = Object.keys(en);
 
-export const COUNTRY_CODES = Object.keys(en) as CountryCode[];
+export type CountryCode = (typeof COUNTRY_CODES)[number];
 
-export const I18N_EUVOC_COUNTRY = {
+export const I18N_EUVOC_COUNTRY: Record<
+  LanguageCode,
+  Record<CountryCode, string>
+> = {
   bg,
   cs,
   da,
