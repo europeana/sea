@@ -42,10 +42,12 @@ catalogs:
     "@nuxtjs/storybook": 10.0.4
     nuxt: 3.21.11
   rollup4:
+    "@rollup/plugin-json": "6.1.0"
     "@rollup/plugin-node-resolve": 16.0.3
     "@rollup/plugin-terser": "1.0.2"
     "@rollup/plugin-typescript": "12.3.1"
     rollup: 4.68.8
+    rollup-plugin-dts: 6.5.1
   typescript5:
     typescript: 5.9.3
   types:
