@@ -1,7 +1,7 @@
 import { fileURLToPath, URL } from "node:url";
 import { writeFileSync } from "node:fs";
 
-import { LANGUAGE_CODES } from "./codes.js";
+import { LANGUAGE_CODES, type LanguageCode } from "./codes.js";
 
 const endpoint = "https://publications.europa.eu/webapi/rdf/sparql";
 
@@ -34,7 +34,27 @@ WHERE {
 ORDER BY ?en
 `;
 
-async function fetchCountries() {
+interface SparqlBindingValue {
+  type: string;
+  value: string;
+}
+
+type SparqlRow = {
+  id: SparqlBindingValue;
+} & Partial<Record<LanguageCode, SparqlBindingValue>>;
+
+interface SparqlResponse {
+  results: {
+    bindings: SparqlRow[];
+  };
+}
+
+export type CountryEntry = {
+  id: string;
+  code: string;
+} & Record<LanguageCode, string | null>;
+
+export async function fetchCountries(): Promise<CountryEntry[]> {
   const response = await fetch(endpoint, {
     method: "POST",
     headers: {
@@ -55,47 +75,51 @@ async function fetchCountries() {
     throw new Error(`SPARQL request failed (${response.status}): ${errorText}`);
   }
 
-  const data = await response.json();
+  const data = (await response.json()) as SparqlResponse;
 
   const countries = data.results.bindings
     .map((row) => {
-      const entry = { id: row.id.value };
-      entry.code = entry.id.split("/").pop();
+      const id = row.id.value;
+      const code = id.split("/").pop() ?? "";
+      const labels = {} as Record<LanguageCode, string | null>;
+
       for (const lang of LANGUAGE_CODES) {
-        entry[lang] = row[lang]?.value ?? null;
+        labels[lang] = row[lang]?.value ?? null;
       }
-      return entry;
+
+      return {
+        id,
+        code,
+        ...labels,
+      };
     })
     .sort((a, b) => a.code.localeCompare(b.code));
 
   return countries;
 }
 
-async function writeLangFiles(countries) {
-  const langData = LANGUAGE_CODES.reduce((memo, lang) => {
-    memo[lang] = {};
+export async function writeLangFiles(countries: CountryEntry[]): Promise<void> {
+  const langData = LANGUAGE_CODES.reduce(
+    (memo, lang) => {
+      memo[lang] = {};
 
-    for (const country of countries) {
-      if (country[lang]) {
-        memo[lang][country.code] = country[lang];
+      for (const country of countries) {
+        const label = country[lang];
+        if (label) {
+          memo[lang][country.code] = label;
+        }
       }
-    }
 
-    return memo;
-  }, {});
+      return memo;
+    },
+    {} as Record<LanguageCode, Record<string, string>>,
+  );
 
   for (const lang of LANGUAGE_CODES) {
     const langFile = fileURLToPath(
       new URL(`../lang/${lang}.json`, import.meta.url),
     );
 
-    await writeFileSync(langFile, JSON.stringify(langData[lang], null, 2));
+    writeFileSync(langFile, JSON.stringify(langData[lang], null, 2));
   }
 }
-
-async function run() {
-  const countries = await fetchCountries();
-  await writeLangFiles(countries);
-}
-
-run().catch(console.error);

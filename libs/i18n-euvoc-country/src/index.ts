@@ -24,7 +24,9 @@ import sk from "../lang/sk.json";
 import sl from "../lang/sl.json";
 import sv from "../lang/sv.json";
 
-export { LANGUAGE_CODES, type LanguageCode } from "./codes.js";
+import { LANGUAGE_CODES, type LanguageCode } from "./codes.js";
+
+export { LANGUAGE_CODES, type LanguageCode };
 
 export const I18N_EUVOC_COUNTRY = {
   bg,

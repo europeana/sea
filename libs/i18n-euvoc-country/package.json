@@ -9,9 +9,12 @@
   "license": "EUPL-1.2",
   "type": "module",
   "scripts": {
-    "build": "rimraf dist && rollup -c",
-    "sync": "node ./dist/sync.mjs",
+    "build": "rimraf dist && tsc && rollup -c && rimraf dist/esm dist/types",
+    "sync": "node ./dist/cli.mjs",
     "test": "vitest"
+  },
+  "bin": {
+    "i18n-euvoc-country": "./dist/cli.mjs"
   },
   "files": [
     "dist"
@@ -28,14 +31,13 @@
     }
   },
   "devDependencies": {
-    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-json": "catalog:rollup4",
     "@rollup/plugin-node-resolve": "catalog:rollup4",
     "@rollup/plugin-terser": "catalog:rollup4",
-    "@rollup/plugin-typescript": "catalog:rollup4",
     "@types/node": "catalog:types",
     "rimraf": "catalog:",
     "rollup": "catalog:rollup4",
-    "rollup-plugin-dts": "^6.5.1",
+    "rollup-plugin-dts": "catalog:rollup4",
     "typescript": "catalog:typescript5",
     "vite-tsconfig-paths": "catalog:vite7"
   }
