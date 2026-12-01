@@ -8,9 +8,12 @@ import {
   type ComponentMountingOptions,
 } from "@vue/test-utils";
 
-import FeedbackForm from "./FeedbackForm.vue";
-import { configProps, type FeedbackWidgetConfig } from "../config";
-import { configInjectionKey, i18nInjectionKey } from "../utils/injectionKeys";
+import FeedbackForm from "../../src/components/FeedbackForm.vue";
+import { configProps, type FeedbackWidgetConfig } from "../../src/config.js";
+import {
+  configInjectionKey,
+  i18nInjectionKey,
+} from "../../src/utils/injectionKeys.js";
 
 const responseStatus = {
   status: 200,

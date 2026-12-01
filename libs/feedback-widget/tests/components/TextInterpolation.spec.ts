@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 
 import { mount } from "@vue/test-utils";
-import TextInterpolation from "./TextInterpolation.vue";
+import TextInterpolation from "../../src/components/TextInterpolation.vue";
 
 describe("TextInterpolation", () => {
   it("replaces placeholders in text with content of named slots", () => {
