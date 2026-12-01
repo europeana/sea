@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import VueContentfulGraphql from "./index.js";
+import VueContentfulGraphql from "../src/index.js";
 
 const config = {
   accessToken: {

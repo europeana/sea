@@ -20,6 +20,16 @@ export default defineNuxtConfig({
     "@europeana/sea-base-layer/plugins/client/vue-matomo.client.ts",
   ],
 
+  nitro: {
+    exportConditions: [
+      "@europeana/source",
+      "node",
+      "import",
+      "require",
+      "default",
+    ],
+  },
+
   vite: {
     css: {
       preprocessorOptions: {
@@ -32,6 +42,15 @@ export default defineNuxtConfig({
             "if-function",
           ],
         },
+      },
+    },
+    resolve: {
+      conditions: ["@europeana/source"],
+    },
+    ssr: {
+      resolve: {
+        conditions: ["@europeana/source"],
+        externalConditions: ["@europeana/source"],
       },
     },
   },
