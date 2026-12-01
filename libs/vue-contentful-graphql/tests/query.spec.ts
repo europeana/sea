@@ -1,16 +1,12 @@
-import {
-  afterAll,
-  afterEach,
-  beforeAll,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import gql from "graphql-tag";
-import fetch from "node-fetch-native";
 
-import { query } from "./query.js";
+import { query } from "../src/query.js";
+
+const fetchMock = vi.fn().mockResolvedValue({
+  ok: true,
+  json: () => Promise.resolve({ data: {} }),
+});
 
 const config = {
   accessToken: {
@@ -22,23 +18,8 @@ const config = {
 };
 
 describe("query", () => {
-  beforeAll(() => {
-    vi.mock("node-fetch-native", () => {
-      return {
-        default: vi.fn().mockResolvedValue({
-          ok: true,
-          json: () => Promise.resolve({ data: {} }),
-        }),
-      };
-    });
-  });
-
-  afterEach(() => {
-    vi.clearAllMocks();
-  });
-
-  afterAll(() => {
-    vi.unstubAllGlobals();
+  beforeEach(() => {
+    vi.stubGlobal("fetch", fetchMock);
   });
 
   const graphqlQuery = `
@@ -59,7 +40,7 @@ query Page($url: String!) {
 
     await query(ast, variables, config);
 
-    expect(fetch).toHaveBeenCalledWith(
+    expect(fetchMock).toHaveBeenCalledWith(
       `${config.graphqlUrl}/content/v1/spaces/${config.spaceId}/environments/${config.environmentId}?_query=Page&url=%2F`,
       {
         body: JSON.stringify({
@@ -86,7 +67,7 @@ query Page($url: String!) {
 
       await query(ast, variables, config);
 
-      expect(fetch).toHaveBeenCalledWith(
+      expect(fetchMock).toHaveBeenCalledWith(
         `${config.graphqlUrl}/content/v1/spaces/${config.spaceId}/environments/${config.environmentId}?_query=Page&url=%2F&categoriesFilter%5Bcategories%5D%5Bidentifier%5D=3d&categoriesFilter%5Bcategories%5D%5Bidentifier%5D=reuse&categoriesFilter%5Bcategories%5D%5Bidentifier%5D=tourism`,
         {
           body: JSON.stringify({

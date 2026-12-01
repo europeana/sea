@@ -1,12 +1,32 @@
-// QUESTION: use @vue/apollo-composable instead?
-
-import fetch from "node-fetch-native";
 import httpError from "http-errors";
-import qs from "qs";
+import { stringify } from "qs";
 import { print as printGraphql } from "graphql/language/printer.js";
+import type { DocumentNode } from "graphql";
+
+export interface ContentfulAccessToken {
+  delivery?: string;
+  preview?: string;
+}
+
+export interface ContentfulConfig {
+  spaceId: string;
+  accessToken: ContentfulAccessToken;
+  environmentId?: string;
+  graphqlUrl?: string;
+  [key: string]: unknown;
+}
+
+export interface ContentfulQueryVariables {
+  preview?: boolean;
+  [key: string]: unknown;
+}
 
 // TODO: ensure presence of required config
-export const query = async (ast, variables = {}, config = {}) => {
+export const query = async <T = unknown>(
+  ast: DocumentNode,
+  variables: ContentfulQueryVariables = {},
+  config: Partial<ContentfulConfig> = {},
+): Promise<T> => {
   const origin = config.graphqlUrl || "https://graphql.contentful.com";
   const path = `/content/v1/spaces/${config.spaceId}/environments/${config.environmentId || "master"}`;
 
@@ -19,18 +39,22 @@ export const query = async (ast, variables = {}, config = {}) => {
   // These params will go into the URL query which will not be used by the
   // GraphQL service itself as it's a POST request, but facilitate intermediary
   // caching based on the URL alone, as with the apicache module.
-  url.search = qs.stringify(
+  const firstDef = ast?.definitions?.[0];
+  const queryName =
+    firstDef && "name" in firstDef ? firstDef.name?.value : undefined;
+
+  url.search = stringify(
     {
-      _query: ast?.definitions?.[0]?.name?.value,
+      _query: queryName,
       ...variables,
     },
     { arrayFormat: "repeat" },
   );
 
-  const query = printGraphql(ast);
+  const printedQuery = printGraphql(ast);
 
   const body = JSON.stringify({
-    query,
+    query: printedQuery,
     variables,
   });
 
@@ -50,7 +74,7 @@ export const query = async (ast, variables = {}, config = {}) => {
     throw httpError(response.status);
   }
 
-  const json = await response.json();
+  const json = (await response.json()) as T;
 
   return json;
 };

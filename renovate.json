@@ -6,7 +6,8 @@
   "extends": [
     "config:best-practices",
     ":automergeMinor",
-    "security:minimumReleaseAgeNpm"
+    "security:minimumReleaseAgeNpm",
+    "group:definitelyTyped"
   ],
   "platformAutomerge": true,
   "prConcurrentLimit": 10,
@@ -19,6 +20,49 @@
       "matchManagers": ["npm"],
       "matchDepNames": ["pnpm"],
       "groupName": "pnpm"
+    },
+    {
+      "extends": ["packages:eslint"],
+      "matchPackageNames": ["@nuxt/eslint"],
+      "groupName": "eslint ecosystem",
+      "groupSlug": "eslint",
+      "separateMajorMinor": false
+    },
+    {
+      "groupName": "storybook ecosystem",
+      "groupSlug": "storybook-ecosystem",
+      "matchPackageNames": [
+        "storybook",
+        "@storybook/**",
+        "@nuxtjs/storybook",
+        "msw-storybook-addon"
+      ],
+      "separateMajorMinor": false
+    },
+    {
+      "groupName": "rollup ecosystem",
+      "groupSlug": "rollup",
+      "matchPackageNames": ["rollup", "@rollup/**"],
+      "separateMajorMinor": false
+    },
+    {
+      "groupName": "Nuxt Test Utils & Vitest",
+      "matchPackageNames": ["@nuxt/test-utils", "/^vitest$/", "/^@vitest//"]
+    },
+    {
+      "groupName": "bull-board & bullmq",
+      "groupSlug": "bullmq",
+      "matchPackageNames": ["@bull-board/**", "bullmq"]
+    },
+    {
+      "groupName": "openlayers",
+      "groupSlug": "openlayers",
+      "matchPackageNames": ["ol", "ol-mapbox-style"]
+    },
+    {
+      "groupName": "contentful",
+      "groupSlug": "contentful",
+      "matchPackageNames": ["@contentful/**", "contentful-management"]
     }
   ]
 }

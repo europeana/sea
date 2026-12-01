@@ -7,7 +7,7 @@ import i18nLocales from "../i18n/locales";
 
 import { mswLoader } from "msw-storybook-addon/csf3";
 
-sb.mock(import("@europeana/vue-contentful-graphql/query"));
+sb.mock(import("@europeana/vue-contentful-graphql"));
 
 const defaultLocale = "en";
 

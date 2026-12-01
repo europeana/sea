@@ -48,7 +48,7 @@ RUN pnpm --filter @europeana/${app} run build-storybook
 # Stage: Run storybook
 #
 
-FROM nginx:stable@sha256:7fad6c0dff97965adbddf28027d934b111fc0221a554315dc274712f3fba24d3 AS run-storybook
+FROM nginx:stable@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9 AS run-storybook
 
 ARG app
 
@@ -78,7 +78,7 @@ RUN pnpm --filter @europeana/${app} run build
 # Stage: Run app
 #
 
-FROM gcr.io/distroless/nodejs24-debian13@sha256:24bc0fe0225c7518f202a822587dad74fe143b96326b81fe5cc08c1df8bed03e AS run-app
+FROM gcr.io/distroless/nodejs24-debian13@sha256:235cae47d37e0ba4ab70a723ed0bfd4f619c04d16d4226371d5d0c71a52f9211 AS run-app
 ARG app
 
 ENV PORT=8080

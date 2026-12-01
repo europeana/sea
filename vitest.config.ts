@@ -9,6 +9,7 @@ export default defineConfig({
       "apps/ctf-apps",
       "apps/ds4ch",
       "libs/feedback-widget",
+      "libs/i18n-euvoc-country",
       "libs/map-styles",
       "libs/map",
       "libs/sea-base-layer",
@@ -31,5 +32,7 @@ export default defineConfig({
         "**/tests/**",
       ],
     },
+    // silence noisy warnings
+    onConsoleLog: (log) => !log.startsWith("<Suspense>"),
   },
 });

@@ -1,5 +1,6 @@
 import {
   createClient,
+  CreateEntryProps,
   EntryProps,
   PlainClientAPI,
   QueryOptions,
@@ -30,24 +31,35 @@ export const useContentfulClient = (): PlainClientAPI => {
 };
 
 export const createOrUpdateEntry = async (
-  contentTypeId: string,
+  params: {
+    contentTypeId: string;
+    entryId?: string;
+  },
   query: QueryOptions,
-  fields: KeyValueMap,
+  entryProps: CreateEntryProps,
   publish: boolean = true,
 ): Promise<EntryProps<KeyValueMap> | null> => {
   const client = useContentfulClient();
   let entry = await findEntry(query);
 
-  fields = await omitInvalidArrayFieldValues(contentTypeId, fields);
-
   if (entry) {
     entry.fields = {
       ...entry.fields,
-      ...fields,
+      ...entryProps.fields,
     };
     entry = await client.entry.update({ entryId: entry.sys.id }, entry);
   } else {
-    entry = await client.entry.create({ contentTypeId }, { fields });
+    if (params.entryId) {
+      entry = await client.entry.createWithId(
+        params as {
+          contentTypeId: string;
+          entryId: string;
+        },
+        entryProps,
+      );
+    } else {
+      entry = await client.entry.create(params, entryProps);
+    }
   }
 
   if (entry) {
@@ -68,32 +80,4 @@ export const findEntry = async (
   const response = await client.entry.getMany({ query });
 
   return response.items?.[0] || null;
-};
-
-const omitInvalidArrayFieldValues = async (
-  contentTypeId: string,
-  fields: KeyValueMap,
-): Promise<KeyValueMap> => {
-  const client = useContentfulClient();
-  const contentType = await client.contentType.get({ contentTypeId });
-  const locale = useRuntimeConfig().contentful?.defaultLocale;
-
-  for (const contentTypeField of contentType.fields) {
-    if (
-      Array.isArray(fields[contentTypeField.id]?.[locale]) &&
-      contentTypeField.type === "Array"
-    ) {
-      const inValidation = contentTypeField.items?.validations?.find(
-        (validation) => validation.in,
-      );
-
-      if (inValidation) {
-        fields[contentTypeField.id][locale] = fields[contentTypeField.id][
-          locale
-        ].filter((value) => inValidation.in?.includes(value));
-      }
-    }
-  }
-
-  return fields;
 };
