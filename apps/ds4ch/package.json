@@ -14,7 +14,7 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "pnpm --filter '@europeana/ds4ch^...' build && storybook build"
   },
   "devDependencies": {
     "@europeana/sea-base-layer": "workspace:*",
