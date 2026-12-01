@@ -674,18 +674,48 @@ importers:
         specifier: ^17.0.0
         version: 17.1.0
       http-errors:
-        specifier: ^2.0.1
+        specifier: 2.0.1
         version: 2.0.1
-      node-fetch-native:
-        specifier: 'catalog:'
-        version: 1.6.7
       qs:
-        specifier: ^6.14.1
+        specifier: 6.17.1
         version: 6.17.1
     devDependencies:
+      '@rollup/plugin-commonjs':
+        specifier: ^29.0.3
+        version: 29.0.3(rollup@4.68.9)
+      '@rollup/plugin-node-resolve':
+        specifier: catalog:rollup4
+        version: 16.0.3(rollup@4.68.9)
+      '@rollup/plugin-terser':
+        specifier: catalog:rollup4
+        version: 1.0.2(rollup@4.68.9)
+      '@types/http-errors':
+        specifier: 2.0.5
+        version: 2.0.5
+      '@types/node':
+        specifier: catalog:types
+        version: 26.6.11
+      '@types/qs':
+        specifier: 6.15.1
+        version: 6.15.1
       graphql-tag:
         specifier: 2.12.7
         version: 2.12.7(graphql@17.1.0)
+      rimraf:
+        specifier: 'catalog:'
+        version: 6.1.4
+      rollup:
+        specifier: catalog:rollup4
+        version: 4.68.9
+      rollup-plugin-dts:
+        specifier: catalog:rollup4
+        version: 6.5.1(rollup@4.68.9)(typescript@5.9.3)
+      typescript:
+        specifier: catalog:typescript5
+        version: 5.9.3
+      vite-tsconfig-paths:
+        specifier: catalog:vite7
+        version: 6.1.1(supports-color@10.2.2)(typescript@5.9.3)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
 
   libs/vue-visible-on-scroll: {}
 
@@ -3665,6 +3695,9 @@ packages:
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
+  '@types/http-errors@2.0.5':
+    resolution: {integrity: sha512-r8Tayk8HJnX0FztbZN7oVqGccWgw98T/0neJphO91KkmOzug1KkofZURD4UaD5uH8AqcFLfdPErnBod0u71/qg==}
+
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
 
@@ -3682,6 +3715,9 @@ packages:
 
   '@types/parse-path@7.0.3':
     resolution: {integrity: sha512-LriObC2+KYZD3FzCrgWGv/qufdUy4eXrxcLgQMfYXgPbLIecKIsVBaQgUPmxSSLcjmYbDTQbMgr6qr6l/eb7Bg==}
+
+  '@types/qs@6.15.1':
+    resolution: {integrity: sha512-GZHUBZR9hckSUhrxmp1nG6NwdpM9fCunJwyThLW1X3AyHgd9IlHb6VANpQQqDr2o/qQp6McZ3y/IA2rVzKzSbw==}
 
   '@types/rbush@4.0.0':
     resolution: {integrity: sha512-+N+2H39P8X+Hy1I5mC6awlTX54k3FhiUmvt7HWzGJZvF+syUAAxP/stwppS8JE84YHqFgRMv6fCy31202CMFxQ==}
@@ -12352,6 +12388,8 @@ snapshots:
 
   '@types/estree@1.0.11': {}
 
+  '@types/http-errors@2.0.5': {}
+
   '@types/json-schema@7.0.15': {}
 
   '@types/mdx@2.0.14': {}
@@ -12367,6 +12405,8 @@ snapshots:
       undici-types: 8.9.0
 
   '@types/parse-path@7.0.3': {}
+
+  '@types/qs@6.15.1': {}
 
   '@types/rbush@4.0.0': {}
 

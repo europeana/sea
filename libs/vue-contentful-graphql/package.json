@@ -1,6 +1,6 @@
 {
   "name": "@europeana/vue-contentful-graphql",
-  "version": "0.1.10-auto-publish.3",
+  "version": "0.1.0",
   "description": "Vue plugin to query Contentful GraphQL Content API",
   "repository": {
     "type": "git",
@@ -8,17 +8,41 @@
   },
   "license": "EUPL-1.2",
   "type": "module",
+  "scripts": {
+    "build": "rimraf dist && tsc && rollup -c && rimraf dist/esm dist/types",
+    "test": "vitest"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
   "exports": {
-    ".": "./src/index.js",
-    "./query": "./src/query.js"
+    ".": {
+      "@europeana/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^29.0.3",
+    "@rollup/plugin-node-resolve": "catalog:rollup4",
+    "@rollup/plugin-terser": "catalog:rollup4",
+    "@types/http-errors": "2.0.5",
+    "@types/node": "catalog:types",
+    "@types/qs": "6.15.1",
+    "graphql-tag": "2.12.7",
+    "rimraf": "catalog:",
+    "rollup": "catalog:rollup4",
+    "rollup-plugin-dts": "catalog:rollup4",
+    "typescript": "catalog:typescript5",
+    "vite-tsconfig-paths": "catalog:vite7"
   },
   "dependencies": {
     "graphql": "^17.0.0",
-    "http-errors": "^2.0.1",
-    "node-fetch-native": "catalog:",
-    "qs": "^6.14.1"
-  },
-  "devDependencies": {
-    "graphql-tag": "2.12.7"
+    "http-errors": "2.0.1",
+    "qs": "6.17.1"
   }
 }
