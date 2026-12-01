@@ -683,6 +683,9 @@ importers:
       '@rollup/plugin-commonjs':
         specifier: ^29.0.3
         version: 29.0.3(rollup@4.68.9)
+      '@rollup/plugin-json':
+        specifier: catalog:rollup4
+        version: 6.1.0(rollup@4.68.9)
       '@rollup/plugin-node-resolve':
         specifier: catalog:rollup4
         version: 16.0.3(rollup@4.68.9)

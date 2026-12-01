@@ -1,5 +1,5 @@
 import httpError from "http-errors";
-import qs from "qs";
+import { stringify } from "qs";
 import { print as printGraphql } from "graphql/language/printer.js";
 import type { DocumentNode } from "graphql";
 
@@ -43,7 +43,7 @@ export const query = async <T = unknown>(
   const queryName =
     firstDef && "name" in firstDef ? firstDef.name?.value : undefined;
 
-  url.search = qs.stringify(
+  url.search = stringify(
     {
       _query: queryName,
       ...variables,
