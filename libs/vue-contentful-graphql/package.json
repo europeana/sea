@@ -27,7 +27,7 @@
     }
   },
   "devDependencies": {
-    "@rollup/plugin-commonjs": "^29.0.3",
+    "@rollup/plugin-commonjs": "29.0.3",
     "@rollup/plugin-json": "catalog:rollup4",
     "@rollup/plugin-node-resolve": "catalog:rollup4",
     "@rollup/plugin-terser": "catalog:rollup4",

@@ -681,7 +681,7 @@ importers:
         version: 6.17.1
     devDependencies:
       '@rollup/plugin-commonjs':
-        specifier: ^29.0.3
+        specifier: 29.0.3
         version: 29.0.3(rollup@4.68.9)
       '@rollup/plugin-json':
         specifier: catalog:rollup4
