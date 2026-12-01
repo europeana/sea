@@ -28,8 +28,8 @@
     }
   },
   "devDependencies": {
-    "@commitlint/cli": "21.2.4",
-    "@commitlint/config-conventional": "21.2.4",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@eslint/compat": "catalog:eslint10",
     "@eslint/css": "catalog:eslint10",
     "@eslint/js": "catalog:eslint10",
