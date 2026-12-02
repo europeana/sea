@@ -1,6 +1,6 @@
 {
   "name": "@europeana/cats",
-  "version": "0.1.27",
+  "version": "0.2.0",
   "description": "Content(ful) Automated Task Service (CATS)",
   "type": "module",
   "repository": {
