@@ -78,7 +78,7 @@ RUN pnpm --filter @europeana/${app} run build
 # Stage: Run app
 #
 
-FROM gcr.io/distroless/nodejs24-debian13@sha256:235cae47d37e0ba4ab70a723ed0bfd4f619c04d16d4226371d5d0c71a52f9211 AS run-app
+FROM gcr.io/distroless/nodejs24-debian13@sha256:51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55 AS run-app
 ARG app
 
 ENV PORT=8080
