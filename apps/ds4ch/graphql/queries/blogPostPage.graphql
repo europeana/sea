@@ -1,4 +1,5 @@
 #import "@europeana/sea-base-layer/graphql/fragments/imageFields.graphql"
+#import "@europeana/sea-base-layer/graphql/fragments/zohoContactFields.graphql"
 #import "../fragments/imageWithAttributionFields.graphql"
 
 query BlogPostPage(
@@ -55,19 +56,18 @@ query BlogPostPage(
             headline
             link
           }
+          ... on AutomatedPersonGroup {
+            identifier
+            headline
+            text
+          }
           ... on PersonGroup {
             headline
             text
             hasPartCollection {
               items {
                 ... on ZohoContact {
-                  name
-                  linkedInUrl
-                  image {
-                    ...imageFields
-                  }
-                  email
-                  title
+                  ...zohoContactFields
                 }
               }
             }

@@ -57,9 +57,9 @@ defineProps({
         class="col"
         :image="person.image"
         :name="person.name"
-        :role="person.title"
+        :label="person.label"
         :email="person.email"
-        :website="person.linkedInUrl"
+        :linked-in-url="person.linkedInUrl"
         :show-contact-buttons="showContactButtons"
         :lazy="true"
       />

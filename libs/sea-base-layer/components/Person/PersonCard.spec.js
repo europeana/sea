@@ -20,7 +20,7 @@ const testProps = {
     height: 600,
   },
   name: "Frida Kahlo",
-  role: "painter",
+  label: "painter",
 };
 
 const factory = (props = testProps) =>
@@ -42,14 +42,14 @@ describe("components/content/PersonCard", () => {
   it("displays a name and role", () => {
     const wrapper = factory();
     expect(wrapper.find(".person-name").text()).toEqual(testProps.name);
-    expect(wrapper.find(".person-role").text()).toEqual(testProps.role);
+    expect(wrapper.find(".person-label").text()).toEqual(testProps.label);
   });
 
   describe("when no name and/or role", () => {
     it("does not display a name and/or role", () => {
       const wrapper = factory({ image: { ...testProps.image } });
       expect(wrapper.find(".person-name").exists()).toBeFalsy();
-      expect(wrapper.find(".person-role").exists()).toBeFalsy();
+      expect(wrapper.find(".person-label").exists()).toBeFalsy();
     });
   });
 
@@ -84,19 +84,13 @@ describe("components/content/PersonCard", () => {
     });
   });
 
-  describe("when there is a LinkedIn url in the website prop", () => {
+  describe("when there is a LinkedIn url in the linkedInUrl prop", () => {
     it("renders a LinkedIn button link", () => {
-      const wrapper = factory({ website: "https://www.linkedin.com/profile" });
+      const wrapper = factory({
+        linkedInUrl: "https://www.linkedin.com/profile",
+      });
 
       expect(wrapper.find(".linkedin-btn").isVisible()).toBe(true);
-    });
-  });
-
-  describe("when there is a different url in the website prop", () => {
-    it("does NOT render a LinkedIn button link", () => {
-      const wrapper = factory({ website: "https://www.social.com/profile" });
-
-      expect(wrapper.find(".linkedin-btn").exists()).toBe(false);
     });
   });
 
@@ -104,7 +98,7 @@ describe("components/content/PersonCard", () => {
     it("does NOT render the email and LinkedIn buttons", () => {
       const wrapper = factory({
         email: "info@example.eu",
-        website: "https://www.linkedin.com/profile",
+        linkedInUrl: "https://www.linkedin.com/profile",
         showContactButtons: false,
       });
 

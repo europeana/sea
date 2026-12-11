@@ -1,0 +1,10 @@
+#import "./imageFields.graphql"
+
+fragment zohoContactFields on ZohoContact {
+  name
+  linkedInUrl
+  image {
+    ...imageFields
+  }
+  email
+}

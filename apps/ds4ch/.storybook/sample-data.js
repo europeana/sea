@@ -186,13 +186,15 @@ export default {
       name: "Frida Kahlo",
       role: "painter",
       email: "frida@example.org",
-      website: "https://www.linkedin.com/frida",
+      linkedInUrl: "https://www.linkedin.com/frida",
+      roleChair: "Example Group",
     },
     {
       name: "Mr. E. Persoon",
       role: "Enigma",
       email: "mr.e@example.org",
-      website: "https://www.linkedin.com/mr.e",
+      linkedInUrl: "https://www.linkedin.com/mr.e",
+      roleMember: "Example Group",
     },
   ],
   thumbnails: [

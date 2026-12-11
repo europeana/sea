@@ -24,7 +24,7 @@ export const WithButtons: Story = {
     name: sampleData.people[0].name,
     role: sampleData.people[0].role,
     email: sampleData.people[0].email,
-    website: sampleData.people[0].website,
+    linkedInUrl: sampleData.people[0].linkedInUrl,
   },
 };
 
@@ -48,6 +48,6 @@ export const WithFallbackImageAndButtons: Story = {
     name: sampleData.people[1].name,
     role: sampleData.people[1].role,
     email: sampleData.people[1].email,
-    website: sampleData.people[1].website,
+    linkedInUrl: sampleData.people[1].linkedInUrl,
   },
 };
