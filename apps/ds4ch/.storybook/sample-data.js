@@ -194,7 +194,7 @@ export default {
       role: "Enigma",
       email: "mr.e@example.org",
       linkedInUrl: "https://www.linkedin.com/mr.e",
-      roleMember: "Example Group",
+      roleTreasurer: "Example Group",
     },
   ],
   thumbnails: [

@@ -41,7 +41,7 @@ defineProps({
 </script>
 
 <template>
-  <div class="mb-5">
+  <div class="person-section mb-5">
     <div v-if="title || description" class="row text-center mb-4 mb-4k-5">
       <component :is="titleTag" v-if="title">{{ title }}</component>
       <!-- eslint-disable vue/no-v-html -->
