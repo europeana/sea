@@ -202,6 +202,11 @@
     "pageNumber": "Page number",
     "previous": "Previous"
   },
+  "person": {
+    "roleChair": "Chair",
+    "roleTreasurer": "Treasurer",
+    "roleViceChair": "Vice chair"
+  },
   "portal": "Portal",
   "project": "Project | Projects",
   "projects": {

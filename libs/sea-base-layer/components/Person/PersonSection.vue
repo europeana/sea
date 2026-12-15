@@ -41,7 +41,7 @@ defineProps({
 </script>
 
 <template>
-  <div>
+  <div class="person-section mb-5">
     <div v-if="title || description" class="row text-center mb-4 mb-4k-5">
       <component :is="titleTag" v-if="title">{{ title }}</component>
       <!-- eslint-disable vue/no-v-html -->
@@ -57,9 +57,9 @@ defineProps({
         class="col"
         :image="person.image"
         :name="person.name"
-        :role="person.title"
+        :label="person.label"
         :email="person.email"
-        :website="person.linkedInUrl"
+        :linked-in-url="person.linkedInUrl"
         :show-contact-buttons="showContactButtons"
         :lazy="true"
       />

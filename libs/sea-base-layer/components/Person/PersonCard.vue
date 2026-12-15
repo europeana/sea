@@ -18,9 +18,9 @@ const props = defineProps({
     default: null,
   },
   /**
-   * Role of the person
+   * label for job-title or group-role
    */
-  role: {
+  label: {
     type: String,
     default: null,
   },
@@ -32,9 +32,9 @@ const props = defineProps({
     default: null,
   },
   /**
-   * Website url of the person
+   * linkedIn Url of the person
    */
-  website: {
+  linkedInUrl: {
     type: String,
     default: null,
   },
@@ -74,14 +74,7 @@ const contentfulImageCropPresets = {
   small: { w: 120, h: 120, fit: "fill", f: "face", r: 100 },
 };
 
-const isLinkedInUrl = (url) => {
-  return /^http(s):\/\/www\.linkedin\.com/.test(url);
-};
-const linkedInProfile = computed(() =>
-  isLinkedInUrl(props.website) ? props.website : undefined,
-);
-
-const contactDataExists = computed(() => props.email || linkedInProfile.value);
+const contactDataExists = computed(() => props.email || props.linkedInUrl);
 const renderButtons = computed(
   () => props.showContactButtons && contactDataExists.value,
 );
@@ -125,13 +118,13 @@ const renderButtons = computed(
         />
       </GenericSmartLink>
       <GenericSmartLink
-        v-if="linkedInProfile"
+        v-if="linkedInUrl"
         ref="linkedin"
         data-bs-toggle="tooltip"
         :title="$t('actions.linkedIn')"
         data-bs-placement="top"
         class="btn btn-light-flat linkedin-btn"
-        :destination="linkedInProfile"
+        :destination="linkedInUrl"
         :hide-external-icon="true"
         :aria-label="$t('actions.linkedIn')"
       >
@@ -141,7 +134,7 @@ const renderButtons = computed(
       </GenericSmartLink>
     </div>
     <p v-if="name" class="person-name mb-1 mb-4k-2">{{ name }}</p>
-    <p v-if="role" class="person-role mb-0">{{ role }}</p>
+    <p v-if="label" class="person-label mb-0">{{ label }}</p>
   </div>
 </template>
 
@@ -170,7 +163,7 @@ const renderButtons = computed(
   }
 }
 
-.person-role {
+.person-label {
   color: $darkgrey;
   font-size: $font-size-small;
   text-transform: uppercase;
