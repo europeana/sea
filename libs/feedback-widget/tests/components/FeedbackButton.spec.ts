@@ -13,7 +13,7 @@ describe("FeedbackButton", () => {
   it("shows the feedback icon in a button", () => {
     const wrapper = mount(FeedbackButton);
 
-    const icon = wrapper.find("button svg.icon-ic-feedback");
+    const icon = wrapper.find("button img.icon-ic-feedback");
 
     expect(icon.isVisible()).toBe(true);
   });

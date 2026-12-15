@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, inject, onMounted, onUnmounted, ref } from "vue";
-import FeedbackIcon from "@europeana/style/img/icons/feedback.svg";
+import feedbackIcon from "@europeana/style/img/icons/feedback.svg";
 
 import { i18nInjectionKey } from "../utils/injectionKeys";
 
@@ -47,11 +47,13 @@ const buttonClasses = computed(() => {
     @mouseover="bigButton = true"
     @mouseleave="bigButton = false"
   >
-    <FeedbackIcon
+    <img
+      :src="feedbackIcon"
       class="icon-ic-feedback d-inline-flex"
       width="20px"
       height="20px"
       viewBox="0 0 32 32"
+      alt=""
     />
     <span class="europeana-feedback-button-text">{{ i18n.t("feedback") }}</span>
   </button>
