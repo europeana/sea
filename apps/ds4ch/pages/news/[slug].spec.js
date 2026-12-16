@@ -28,7 +28,7 @@ mockNuxtImport("useAsyncPageData", () => async (cacheId, callback) => {
 });
 
 const title = "DS4CH news post";
-const contentfulResponse = {
+const createContentfulResponse = (itemOverrides = {}) => ({
   data: {
     blogPostingCollection: {
       items: [
@@ -42,22 +42,14 @@ const contentfulResponse = {
             ],
           },
           name: title,
-          datePublished: "2025-01-01T00:00:00Z",
-          dateModified: "2025-01-02T00:00:00Z",
-          authorCollection: {
-            items: [
-              {
-                name: "John Doe",
-              },
-            ],
-          },
+          ...itemOverrides,
         },
       ],
     },
   },
-};
+});
 
-const mockQuery = vi.fn(() => contentfulResponse);
+const mockQuery = vi.fn(() => createContentfulResponse());
 const factory = async () =>
   await mountSuspended(NewsSlugPage, {
     global: {
@@ -83,28 +75,94 @@ describe("NewsSlugPage", () => {
     expect(h1.text()).toBe(title);
   });
 
-  it("displays a published date", async () => {
-    const wrapper = await factory();
+  describe("when a task force tag is present and a start or end date is present", () => {
+    it("renders the task force in operation text", async () => {
+      mockQuery.mockResolvedValueOnce(
+        createContentfulResponse({
+          categoriesCollection: { items: [{ identifier: "task-force" }] },
+          startDate: "2025-01-01T00:00:00Z",
+          endDate: "2025-12-31T00:00:00Z",
+        }),
+      );
 
-    const publishedDate = wrapper.find('[data-qa="date published"]');
+      const wrapper = await factory();
 
-    expect(publishedDate.isVisible()).toBe(true);
+      const taskForceText = wrapper.find(".task-force-date-range");
+
+      expect(taskForceText.text()).toBe(
+        "blogPost.taskForceInOperationJanuary 1, 2025 – December 31, 2025",
+      );
+    });
+
+    describe("and end date is NOT present", () => {
+      it("renders simply 'present' instead", async () => {
+        mockQuery.mockResolvedValueOnce(
+          createContentfulResponse({
+            categoriesCollection: { items: [{ identifier: "task-force" }] },
+            startDate: "2025-01-01T00:00:00Z",
+          }),
+        );
+
+        const wrapper = await factory();
+
+        const taskForceText = wrapper.find(".task-force-date-range");
+
+        expect(taskForceText.text()).toBe(
+          "blogPost.taskForceInOperationJanuary 1, 2025 – time.present",
+        );
+      });
+    });
   });
 
-  it("displays a modified date", async () => {
-    const wrapper = await factory();
+  describe("when a published date is present", () => {
+    it("displays a published date", async () => {
+      mockQuery.mockResolvedValueOnce(
+        createContentfulResponse({
+          datePublished: "2025-01-01T00:00:00Z",
+        }),
+      );
+      const wrapper = await factory();
 
-    const modifiedDate = wrapper.find('[data-qa="date modified"]');
+      const publishedDate = wrapper.find('[data-qa="date published"]');
 
-    expect(modifiedDate.isVisible()).toBe(true);
+      expect(publishedDate.isVisible()).toBe(true);
+    });
   });
 
-  it("displays authors", async () => {
-    const wrapper = await factory();
+  describe("when a modified date is present", () => {
+    it("displays a modified date", async () => {
+      mockQuery.mockResolvedValueOnce(
+        createContentfulResponse({
+          dateModified: "2025-01-01T00:00:00Z",
+        }),
+      );
+      const wrapper = await factory();
 
-    const author = wrapper.find(".author");
+      const modifiedDate = wrapper.find('[data-qa="date modified"]');
 
-    expect(author.text()).toBe("John Doe");
+      expect(modifiedDate.isVisible()).toBe(true);
+    });
+  });
+
+  describe("when authors are present", () => {
+    it("displays authors", async () => {
+      mockQuery.mockResolvedValueOnce(
+        createContentfulResponse({
+          authorCollection: {
+            items: [
+              {
+                name: "John Doe",
+              },
+            ],
+          },
+        }),
+      );
+      const wrapper = await factory();
+
+      const author = wrapper.find(".author");
+
+      expect(author.text()).toBe("John Doe");
+    });
   });
 
   describe("associated media links", () => {

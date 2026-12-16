@@ -35,6 +35,13 @@ const tags =
     ? page.value.categoriesCollection.items
     : null;
 
+const hasTaskForceTag = computed(() =>
+  tags?.some((tag) => tag.identifier === "task-force"),
+);
+const hasStartOrEndDate = computed(
+  () => page.value.startDate || page.value.endDate,
+);
+
 usePageMeta({
   title: page.value.name,
   description: page.value.description,
@@ -63,7 +70,7 @@ const truncatedAttachmentLabel = (attachment) => {
           <article>
             <!-- TODO: create separate component for 'published ... by ...' -->
             <div class="published d-block">
-              <span class="fw-bold">
+              <span class="fw-semibold">
                 <time
                   v-if="page.datePublished"
                   class="d-inline-block"
@@ -113,6 +120,29 @@ const truncatedAttachmentLabel = (attachment) => {
                 </time>
               </template>
             </div>
+            <p
+              v-if="hasTaskForceTag && hasStartOrEndDate"
+              class="task-force-date-range"
+            >
+              <span class="fw-semibold me-1">
+                {{ $t("blogPost.taskForceInOperation") }}
+              </span>
+              <time>
+                {{
+                  $d(new Date(page.startDate), "short", localeProperties.locale)
+                }}
+                –
+                {{
+                  page.endDate
+                    ? $d(
+                        new Date(page.endDate),
+                        "short",
+                        localeProperties.locale,
+                      )
+                    : $t("time.present")
+                }}
+              </time>
+            </p>
             <div
               class="mt-3 mt-md-4 mb-4 pb-2 pt-md-2 py-4k-5 d-flex align-items-center"
             >
@@ -191,6 +221,16 @@ const truncatedAttachmentLabel = (attachment) => {
 
   @media (min-width: $bp-4k) {
     font-size: $font-size-32;
+  }
+}
+
+.task-force-date-range {
+  font-size: $font-size-base;
+  margin-top: 2rem;
+
+  @media (min-width: $bp-4k) {
+    font-size: $font-size-32;
+    margin-top: 4rem;
   }
 }
 

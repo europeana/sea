@@ -20,6 +20,9 @@
     "dateModified": "Modified {date}",
     "publishedDate": "Published {date}"
   },
+  "blogPost": {
+    "taskForceInOperation": "Task force in operation"
+  },
   "content": {
     "discoverRelated": "Discover related content",
     "filter": {
@@ -237,6 +240,9 @@
       "previousSlide": "Previous slide",
       "slideLabel": "Slide {slide} of {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Present"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",
