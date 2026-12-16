@@ -186,7 +186,7 @@ const truncatedAttachmentLabel = (attachment) => {
   font-size: $font-size-base;
 
   .modified {
-    color: #767676;
+    color: $darkgrey-light;
   }
 
   @media (min-width: $bp-4k) {
