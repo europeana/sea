@@ -69,7 +69,7 @@ const truncatedAttachmentLabel = (attachment) => {
         <div class="col col-12 col-lg-8">
           <article>
             <!-- TODO: create separate component for 'published ... by ...' -->
-            <div class="published fw-bold d-block">
+            <div class="published fw-semibold d-block">
               <time
                 v-if="page.datePublished"
                 class="d-inline-block"
@@ -98,8 +98,8 @@ const truncatedAttachmentLabel = (attachment) => {
                 />
               </template>
             </div>
-            <p v-if="hasTaskForceTag && hasStartOrEndDate">
-              <span class="fw-bold">
+            <p v-if="hasTaskForceTag && hasStartOrEndDate" class="date-range">
+              <span class="fw-semibold me-1">
                 {{ $t("blogPost.taskForceInOperation") }}
               </span>
               <time>
@@ -192,6 +192,16 @@ const truncatedAttachmentLabel = (attachment) => {
 
   @media (min-width: $bp-4k) {
     font-size: $font-size-32;
+  }
+}
+
+.date-range {
+  font-size: $font-size-base;
+  margin-top: 2rem;
+
+  @media (min-width: $bp-4k) {
+    font-size: $font-size-32;
+    margin-top: 3rem;
   }
 }
 
