@@ -93,6 +93,57 @@ describe("NewsSlugPage", () => {
     });
   });
 
+  describe("when a published date is present", () => {
+    it("displays a published date", async () => {
+      mockQuery.mockResolvedValueOnce(
+        createContentfulResponse({
+          datePublished: "2025-01-01T00:00:00Z",
+        }),
+      );
+      const wrapper = await factory();
+
+      const publishedDate = wrapper.find('[data-qa="date published"]');
+
+      expect(publishedDate.isVisible()).toBe(true);
+    });
+  });
+
+  describe("when a modified date is present", () => {
+    it("displays a modified date", async () => {
+      mockQuery.mockResolvedValueOnce(
+        createContentfulResponse({
+          dateModified: "2025-01-01T00:00:00Z",
+        }),
+      );
+      const wrapper = await factory();
+
+      const modifiedDate = wrapper.find('[data-qa="date modified"]');
+
+      expect(modifiedDate.isVisible()).toBe(true);
+    });
+  });
+
+  describe("when authors are present", () => {
+    it("displays authors", async () => {
+      mockQuery.mockResolvedValueOnce(
+        createContentfulResponse({
+          authorCollection: {
+            items: [
+              {
+                name: "John Doe",
+              },
+            ],
+          },
+        }),
+      );
+      const wrapper = await factory();
+
+      const author = wrapper.find(".author");
+
+      expect(author.text()).toBe("John Doe");
+    });
+  });
+
   describe("associated media links", () => {
     it("truncates the title and appends the filename extension in parentheses", async () => {
       const wrapper = await factory();

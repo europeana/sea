@@ -17,6 +17,7 @@
   },
   "authored": {
     "by": "by",
+    "dateModified": "Modified {date}",
     "publishedDate": "Published {date}"
   },
   "blogPost": {
