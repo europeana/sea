@@ -42,6 +42,15 @@ const contentfulResponse = {
             ],
           },
           name: title,
+          datePublished: "2025-01-01T00:00:00Z",
+          dateModified: "2025-01-02T00:00:00Z",
+          authorCollection: {
+            items: [
+              {
+                name: "John Doe",
+              },
+            ],
+          },
         },
       ],
     },
@@ -72,6 +81,30 @@ describe("NewsSlugPage", () => {
     const h1 = wrapper.find("h1");
 
     expect(h1.text()).toBe(title);
+  });
+
+  it("displays a published date", async () => {
+    const wrapper = await factory();
+
+    const publishedDate = wrapper.find('[data-qa="date published"]');
+
+    expect(publishedDate.isVisible()).toBe(true);
+  });
+
+  it("displays a modified date", async () => {
+    const wrapper = await factory();
+
+    const modifiedDate = wrapper.find('[data-qa="date modified"]');
+
+    expect(modifiedDate.isVisible()).toBe(true);
+  });
+
+  it("displays authors", async () => {
+    const wrapper = await factory();
+
+    const author = wrapper.find(".author");
+
+    expect(author.text()).toBe("John Doe");
   });
 
   describe("associated media links", () => {
