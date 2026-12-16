@@ -98,7 +98,10 @@ const truncatedAttachmentLabel = (attachment) => {
                 />
               </template>
             </div>
-            <p v-if="hasTaskForceTag && hasStartOrEndDate" class="date-range">
+            <p
+              v-if="hasTaskForceTag && hasStartOrEndDate"
+              class="task-force-date-range"
+            >
               <span class="fw-semibold me-1">
                 {{ $t("blogPost.taskForceInOperation") }}
               </span>
@@ -195,7 +198,7 @@ const truncatedAttachmentLabel = (attachment) => {
   }
 }
 
-.date-range {
+.task-force-date-range {
   font-size: $font-size-base;
   margin-top: 2rem;
 

@@ -28,7 +28,7 @@ mockNuxtImport("useAsyncPageData", () => async (cacheId, callback) => {
 });
 
 const title = "DS4CH news post";
-const contentfulResponse = {
+const createContentfulResponse = (itemOverrides = {}) => ({
   data: {
     blogPostingCollection: {
       items: [
@@ -42,13 +42,14 @@ const contentfulResponse = {
             ],
           },
           name: title,
+          ...itemOverrides,
         },
       ],
     },
   },
-};
+});
 
-const mockQuery = vi.fn(() => contentfulResponse);
+const mockQuery = vi.fn(() => createContentfulResponse());
 const factory = async () =>
   await mountSuspended(NewsSlugPage, {
     global: {
@@ -72,6 +73,24 @@ describe("NewsSlugPage", () => {
     const h1 = wrapper.find("h1");
 
     expect(h1.text()).toBe(title);
+  });
+
+  describe("when a task force tag is present and a start or end date is present", () => {
+    it("renders the task force in operation text", async () => {
+      mockQuery.mockResolvedValueOnce(
+        createContentfulResponse({
+          categoriesCollection: { items: [{ identifier: "task-force" }] },
+          startDate: "2025-01-01T00:00:00Z",
+          endDate: "2025-12-31T23:59:59Z",
+        }),
+      );
+
+      const wrapper = await factory();
+
+      const taskForceText = wrapper.find(".task-force-date-range");
+
+      expect(taskForceText.exists()).toBe(true);
+    });
   });
 
   describe("associated media links", () => {
