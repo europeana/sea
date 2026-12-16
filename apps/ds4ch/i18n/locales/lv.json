@@ -2,6 +2,8 @@
   "actions": {
     "close": "aizvērt",
     "downloadFile": "lejupielādēt {file}",
+    "email": "E-pasts",
+    "linkedIn": "LinkedIn profils",
     "selectLanguage": "(Izvēlieties savu valodu)",
     "share": "Dalīties",
     "shareOn": "Dalīties {social}"
@@ -199,6 +201,11 @@
     "of": "No",
     "pageNumber": "Lapas numurs",
     "previous": "Iepriekšējais"
+  },
+  "person": {
+    "roleChair": "Priekšsēdētājs",
+    "roleTreasurer": "Kasieris",
+    "roleViceChair": "Priekšsēdētāja vietnieks"
   },
   "portal": "Portāls",
   "project": "Projekts | Projekti",

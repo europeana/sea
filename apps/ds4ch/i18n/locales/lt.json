@@ -2,6 +2,8 @@
   "actions": {
     "close": "uždaryti",
     "downloadFile": "parsisiųsti {file}",
+    "email": "El. paštas",
+    "linkedIn": "„LinkedIn\" profilis",
     "selectLanguage": "(Pasirinkite kalbą)",
     "share": "Dalintis",
     "shareOn": "Dalintis {social}"
@@ -199,6 +201,11 @@
     "of": "Iš",
     "pageNumber": "Puslapio numeris",
     "previous": "Ankstesnis"
+  },
+  "person": {
+    "roleChair": "Pirmininkas",
+    "roleTreasurer": "Iždininkas",
+    "roleViceChair": "Pirmininko pavaduotojas"
   },
   "portal": "Portalas",
   "project": "Projektas | Projektai",

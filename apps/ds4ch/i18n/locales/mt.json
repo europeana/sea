@@ -2,6 +2,8 @@
   "actions": {
     "close": "agħlaq",
     "downloadFile": "niżżel {file}",
+    "email": "Email",
+    "linkedIn": "Profil ta’ LinkedIn",
     "selectLanguage": "(Agħżel il-lingwa tiegħek)",
     "share": "Ixxerja",
     "shareOn": "Ixxerja fuq {social}"
@@ -199,6 +201,11 @@
     "of": "Ta",
     "pageNumber": "Numru tal-paġna",
     "previous": "Preċedenti"
+  },
+  "person": {
+    "roleChair": "President",
+    "roleTreasurer": "Teżorier",
+    "roleViceChair": "Viċi President"
   },
   "portal": "Portal",
   "project": "Proġett | Proġetti",

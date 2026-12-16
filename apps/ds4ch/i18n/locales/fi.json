@@ -2,6 +2,8 @@
   "actions": {
     "close": "sulje",
     "downloadFile": "lataa {file}",
+    "email": "Sähköposti",
+    "linkedIn": "LinkedIn-profiili",
     "selectLanguage": "(Valitse kielesi)",
     "share": "Jaa",
     "shareOn": "Jaa {social}"
@@ -199,6 +201,11 @@
     "of": "Of",
     "pageNumber": "Sivunumero",
     "previous": "Edellinen"
+  },
+  "person": {
+    "roleChair": "Puheenjohtaja",
+    "roleTreasurer": "Rahastonhoitaja",
+    "roleViceChair": "Varapuheenjohtaja"
   },
   "portal": "Portaali",
   "project": "Projekti | Projektit",

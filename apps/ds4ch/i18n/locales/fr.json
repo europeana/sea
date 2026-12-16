@@ -2,6 +2,8 @@
   "actions": {
     "close": "fermer",
     "downloadFile": "télécharger {file}",
+    "email": "E-mail",
+    "linkedIn": "Profil LinkedIn",
     "selectLanguage": "(Sélectionnez votre langue)",
     "share": "Partager",
     "shareOn": "Partager sur {social}"
@@ -199,6 +201,11 @@
     "of": "De",
     "pageNumber": "Numéro de page",
     "previous": "Précédent"
+  },
+  "person": {
+    "roleChair": "Président",
+    "roleTreasurer": "Trésorier",
+    "roleViceChair": "Vice-président"
   },
   "portal": "Portail",
   "project": "Projet | Projets",

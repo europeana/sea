@@ -2,6 +2,8 @@
   "actions": {
     "close": "bezárás",
     "downloadFile": "letöltés {file}",
+    "email": "E-mail",
+    "linkedIn": "LinkedIn-profil",
     "selectLanguage": "(Válassza ki a nyelvét)",
     "share": "Megosztás",
     "shareOn": "Megosztás a {social}"
@@ -199,6 +201,11 @@
     "of": "A",
     "pageNumber": "Oldalszám",
     "previous": "Előző"
+  },
+  "person": {
+    "roleChair": "Elnök",
+    "roleTreasurer": "Pénztáros",
+    "roleViceChair": "Alelnök"
   },
   "portal": "Portál",
   "project": "Projekt | Projektek",

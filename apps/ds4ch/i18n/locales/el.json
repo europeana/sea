@@ -2,6 +2,8 @@
   "actions": {
     "close": "κλείσιμο",
     "downloadFile": "κατεβάστε {file}",
+    "email": "Ηλεκτρονικό ταχυδρομείο",
+    "linkedIn": "Προφίλ LinkedIn",
     "selectLanguage": "(Επιλέξτε τη γλώσσα σας)",
     "share": "Κοινοποίηση",
     "shareOn": "Κοινοποίηση στο {social}"
@@ -199,6 +201,11 @@
     "of": "Του",
     "pageNumber": "Αριθμός σελίδας",
     "previous": "Προηγούμενος"
+  },
+  "person": {
+    "roleChair": "Πρόεδρος",
+    "roleTreasurer": "Ταμίας",
+    "roleViceChair": "Αντιπρόεδρος"
   },
   "portal": "Πύλη",
   "project": "Έργο | Έργα",

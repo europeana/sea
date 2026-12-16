@@ -2,6 +2,8 @@
   "actions": {
     "close": "затвори",
     "downloadFile": "изтегляне {file}",
+    "email": "Имейл",
+    "linkedIn": "Профил в LinkedIn",
     "selectLanguage": "(Изберете вашия език)",
     "share": "Споделяне",
     "shareOn": "Споделяне на {social}"
@@ -199,6 +201,11 @@
     "of": "На",
     "pageNumber": "Номер на страницата",
     "previous": "Предишна"
+  },
+  "person": {
+    "roleChair": "Председател",
+    "roleTreasurer": "Касиер",
+    "roleViceChair": "Заместник-председател"
   },
   "portal": "Портал",
   "project": "Проект | Проекти",
