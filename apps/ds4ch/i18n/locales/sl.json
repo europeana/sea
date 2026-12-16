@@ -2,6 +2,8 @@
   "actions": {
     "close": "zapri",
     "downloadFile": "prenesi {file}",
+    "email": "E-pošta",
+    "linkedIn": "Profil LinkedIn",
     "selectLanguage": "(Izberite svoj jezik)",
     "share": "Deli",
     "shareOn": "Deli prek {social}"
@@ -152,7 +154,7 @@
   "footer": {
     "accessibility": "Dostopnost",
     "cookies": "Piškotki",
-    "disclaimer": "Skupni evropski podatkovni prostor za kulturno dediščino je pobuda Evropske unije, ki jo financira program Evropske unije za digitalno Evropo. Storitve podatkovnega prostora, vključno s tem spletnim mestom, upravlja konzorcij, ki ga vodi fundacija Europeana v okviru pogodbe o storitvah z Evropsko komisijo, številka pogodbe N° 300166489.",
+    "disclaimer": "Skupni evropski podatkovni prostor za kulturno dediščino je pobuda Evropske unije, ki jo financira program Evropske unije za digitalno Evropo. Storitve podatkovnega prostora, vključno s tem spletnim mestom, upravlja konzorcij, ki ga vodi fundacija Europeana v okviru pogodbe o storitvah z Evropsko komisijo, številka pogodbe N° 300166489",
     "footer": "Noga",
     "imageDescription": "Financira Evropska unija",
     "info": "Več informacij",
@@ -199,6 +201,11 @@
     "of": "Od",
     "pageNumber": "Številka strani",
     "previous": "Prejšnji"
+  },
+  "person": {
+    "roleChair": "Predsednik",
+    "roleTreasurer": "Blagajnik",
+    "roleViceChair": "Podpredsednik"
   },
   "portal": "Portal",
   "project": "Projekt | Projekti",

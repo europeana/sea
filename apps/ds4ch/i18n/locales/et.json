@@ -2,6 +2,8 @@
   "actions": {
     "close": "Sulge",
     "downloadFile": "lae alla {file}",
+    "email": "E-post",
+    "linkedIn": "LinkedIni profiil",
     "selectLanguage": "(Vali oma keel)",
     "share": "Jaga",
     "shareOn": "Jaga {social}"
@@ -199,6 +201,11 @@
     "of": "Of",
     "pageNumber": "Lehekülje number",
     "previous": "Eelmine"
+  },
+  "person": {
+    "roleChair": "Esimees",
+    "roleTreasurer": "Laekur",
+    "roleViceChair": "Aseesimees"
   },
   "portal": "Portaal",
   "project": "Projekt | Projektid",

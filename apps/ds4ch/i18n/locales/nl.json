@@ -2,6 +2,8 @@
   "actions": {
     "close": "sluiten",
     "downloadFile": "download {file}",
+    "email": "E-mail",
+    "linkedIn": "LinkedIn-profiel",
     "selectLanguage": "(Selecteer uw taal)",
     "share": "Delen",
     "shareOn": "Delen op {social}"
@@ -199,6 +201,11 @@
     "of": "Van",
     "pageNumber": "Paginanummer",
     "previous": "Vorige"
+  },
+  "person": {
+    "roleChair": "Voorzitter",
+    "roleTreasurer": "Penningmeester",
+    "roleViceChair": "Vicevoorzitter"
   },
   "portal": "Portaal",
   "project": "Project | Projecten",

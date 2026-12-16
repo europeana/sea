@@ -2,6 +2,8 @@
   "actions": {
     "close": "zavřít",
     "downloadFile": "stáhnout {file}",
+    "email": "E-mail",
+    "linkedIn": "Profil na LinkedInu",
     "selectLanguage": "(Vyberte si jazyk)",
     "share": "sdílet",
     "shareOn": "Sdílet na {social}"
@@ -199,6 +201,11 @@
     "of": "Z",
     "pageNumber": "Číslo stránky",
     "previous": "Předchozí"
+  },
+  "person": {
+    "roleChair": "Předseda",
+    "roleTreasurer": "Pokladník",
+    "roleViceChair": "Místopředseda"
   },
   "portal": "Portál",
   "project": "Projekt | Projekty",

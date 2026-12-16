@@ -2,6 +2,8 @@
   "actions": {
     "close": "stäng",
     "downloadFile": "ladda ner {file}",
+    "email": "E-post",
+    "linkedIn": "LinkedIn-profil",
     "selectLanguage": "(Välj ditt språk)",
     "share": "Dela",
     "shareOn": "Dela på {social}"
@@ -199,6 +201,11 @@
     "of": "Av",
     "pageNumber": "Sidonummer",
     "previous": "Föregående"
+  },
+  "person": {
+    "roleChair": "Ordförande",
+    "roleTreasurer": "Kassör",
+    "roleViceChair": "Vice ordförande"
   },
   "portal": "Portal",
   "project": "Projekt | Projekt",

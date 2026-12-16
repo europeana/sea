@@ -2,6 +2,8 @@
   "actions": {
     "close": "zatvori",
     "downloadFile": "preuzmi {file}",
+    "email": "E-pošta",
+    "linkedIn": "LinkedIn profil",
     "selectLanguage": "(Odaberite jezik)",
     "share": "Podijeli",
     "shareOn": "Podijelite na {social}"
@@ -199,6 +201,11 @@
     "of": "Od",
     "pageNumber": "Broj stranice",
     "previous": "Prethodni"
+  },
+  "person": {
+    "roleChair": "Predsjednik",
+    "roleTreasurer": "Blagajnik",
+    "roleViceChair": "Potpredsjednik"
   },
   "portal": "Portal",
   "project": "Projekt | Projekti",

@@ -2,6 +2,8 @@
   "actions": {
     "close": "luk",
     "downloadFile": "hent {file}",
+    "email": "E-mail",
+    "linkedIn": "LinkedIn-profil",
     "selectLanguage": "(Vælg dit sprog)",
     "share": "Del",
     "shareOn": "Del på {social}"
@@ -199,6 +201,11 @@
     "of": "Af",
     "pageNumber": "Side nummer",
     "previous": "Forrige"
+  },
+  "person": {
+    "roleChair": "Formand",
+    "roleTreasurer": "Kasserer",
+    "roleViceChair": "Næstformand"
   },
   "portal": "Portal",
   "project": "Projekt | Projekter",
