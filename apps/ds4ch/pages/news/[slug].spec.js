@@ -81,7 +81,7 @@ describe("NewsSlugPage", () => {
         createContentfulResponse({
           categoriesCollection: { items: [{ identifier: "task-force" }] },
           startDate: "2025-01-01T00:00:00Z",
-          endDate: "2025-12-31T23:59:59Z",
+          endDate: "2025-12-31T00:00:00Z",
         }),
       );
 
@@ -89,7 +89,28 @@ describe("NewsSlugPage", () => {
 
       const taskForceText = wrapper.find(".task-force-date-range");
 
-      expect(taskForceText.exists()).toBe(true);
+      expect(taskForceText.text()).toBe(
+        "blogPost.taskForceInOperationJanuary 1, 2025 – December 31, 2025",
+      );
+    });
+
+    describe("and end date is NOT present", () => {
+      it("renders simply 'present' instead", async () => {
+        mockQuery.mockResolvedValueOnce(
+          createContentfulResponse({
+            categoriesCollection: { items: [{ identifier: "task-force" }] },
+            startDate: "2025-01-01T00:00:00Z",
+          }),
+        );
+
+        const wrapper = await factory();
+
+        const taskForceText = wrapper.find(".task-force-date-range");
+
+        expect(taskForceText.text()).toBe(
+          "blogPost.taskForceInOperationJanuary 1, 2025 – time.present",
+        );
+      });
     });
   });
 
