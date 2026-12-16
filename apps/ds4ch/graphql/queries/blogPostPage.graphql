@@ -20,6 +20,8 @@ query BlogPostPage(
       description
       introduction
       datePublished
+      startDate
+      endDate
       associatedMediaCollection {
         items {
           url

@@ -35,6 +35,13 @@ const tags =
     ? page.value.categoriesCollection.items
     : null;
 
+const hasTaskForceTag = computed(() =>
+  tags?.some((tag) => tag.identifier === "task-force"),
+);
+const hasStartOrEndDate = computed(
+  () => page.value.startDate || page.value.endDate,
+);
+
 usePageMeta({
   title: page.value.name,
   description: page.value.description,
@@ -91,6 +98,26 @@ const truncatedAttachmentLabel = (attachment) => {
                 />
               </template>
             </div>
+            <p v-if="hasTaskForceTag && hasStartOrEndDate">
+              <span class="fw-bold">
+                {{ $t("blogPost.taskForceInOperation") }}
+              </span>
+              <time>
+                {{
+                  $d(new Date(page.startDate), "short", localeProperties.locale)
+                }}
+                –
+                {{
+                  page.endDate
+                    ? $d(
+                        new Date(page.endDate),
+                        "short",
+                        localeProperties.locale,
+                      )
+                    : $t("time.present")
+                }}
+              </time>
+            </p>
             <div
               class="mt-3 mt-md-4 mb-4 pb-2 pt-md-2 py-4k-5 d-flex align-items-center"
             >
