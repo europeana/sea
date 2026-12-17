@@ -17,7 +17,11 @@
   },
   "authored": {
     "by": "le",
+    "dateModified": "Athraithe {date}",
     "publishedDate": "Foilsithe {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Tascfhórsa i mbun oibre"
   },
   "content": {
     "discoverRelated": "Faigh amach ábhar gaolmhar",
@@ -236,6 +240,9 @@
       "previousSlide": "Sleamhnán roimhe seo",
       "slideLabel": "Sleamhnán {slide} de {totalSlides}"
     }
+  },
+  "time": {
+    "present": "I láthair"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

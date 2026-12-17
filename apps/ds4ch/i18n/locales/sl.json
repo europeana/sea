@@ -17,7 +17,11 @@
   },
   "authored": {
     "by": "po",
+    "dateModified": "Spremenjeno {date}",
     "publishedDate": "Objavljeno {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Delovna skupina v akciji"
   },
   "content": {
     "discoverRelated": "Odkrijte povezano vsebino",
@@ -236,6 +240,9 @@
       "previousSlide": "Prejšnji diapozitiv",
       "slideLabel": "Diapozitiv {slide} od {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Prisoten"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

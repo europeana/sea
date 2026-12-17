@@ -17,7 +17,11 @@
   },
   "authored": {
     "by": "por",
+    "dateModified": "Modificado {date}",
     "publishedDate": "Publicado {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Grupo de trabajo en funcionamiento"
   },
   "content": {
     "discoverRelated": "Descubre contenido relacionado",
@@ -236,6 +240,9 @@
       "previousSlide": "Diapositiva anterior",
       "slideLabel": "Diapositiva {slide} de {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Presente"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",
