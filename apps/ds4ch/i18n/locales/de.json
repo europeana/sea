@@ -17,7 +17,11 @@
   },
   "authored": {
     "by": "von",
+    "dateModified": "Geändert {date}",
     "publishedDate": "Veröffentlicht {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Einsatzgruppe im Einsatz"
   },
   "content": {
     "discoverRelated": "Entdecken Sie verwandte Inhalte",
@@ -236,6 +240,9 @@
       "previousSlide": "Vorherige Folie",
       "slideLabel": "Folie {slide} von {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Anwesend"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

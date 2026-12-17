@@ -17,7 +17,11 @@
   },
   "authored": {
     "by": "от",
+    "dateModified": "Променено {date}",
     "publishedDate": "Публикувано на {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Работна група в действие"
   },
   "content": {
     "discoverRelated": "Открийте свързано съдържание",
@@ -236,6 +240,9 @@
       "previousSlide": "Предишен слайд",
       "slideLabel": "Слайд {slide} от {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Присъства"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

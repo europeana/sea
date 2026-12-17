@@ -17,7 +17,11 @@
   },
   "authored": {
     "by": "Szerző:",
+    "dateModified": "Módosítva: {date}",
     "publishedDate": "Közzétéve {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Munkacsoport működésben"
   },
   "content": {
     "discoverRelated": "Fedezze fel a kapcsolódó tartalmakat",
@@ -236,6 +240,9 @@
       "previousSlide": "Előző dia",
       "slideLabel": "{slide} dia a {totalSlides} diából"
     }
+  },
+  "time": {
+    "present": "Jelen"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

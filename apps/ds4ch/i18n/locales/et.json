@@ -17,7 +17,11 @@
   },
   "authored": {
     "by": "poolt",
+    "dateModified": "Muudetud {date}",
     "publishedDate": "Avaldatud {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Töörühm tegutseb"
   },
   "content": {
     "discoverRelated": "Avasta seotud sisu",
@@ -236,6 +240,9 @@
       "previousSlide": "Eelmine slaid",
       "slideLabel": "Slaid {slide} \/ {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Kohal"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

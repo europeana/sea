@@ -17,7 +17,11 @@
   },
   "authored": {
     "by": "podle",
+    "dateModified": "Upraveno {date}",
     "publishedDate": "Publikováno {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Pracovní skupina v akci"
   },
   "content": {
     "discoverRelated": "Objevte související obsah",
@@ -236,6 +240,9 @@
       "previousSlide": "Předchozí snímek",
       "slideLabel": "Snímek {slide} z {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Přítomný"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

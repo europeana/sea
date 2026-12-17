@@ -17,7 +17,11 @@
   },
   "authored": {
     "by": "autors",
+    "dateModified": "Mainīts {date}",
     "publishedDate": "Publicēts {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Darba grupa darbojas"
   },
   "content": {
     "discoverRelated": "Atklājiet saistītu saturu",
@@ -236,6 +240,9 @@
       "previousSlide": "Iepriekšējais slaids",
       "slideLabel": "Slaids {slide} no {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Klātesošs"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

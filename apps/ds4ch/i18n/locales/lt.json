@@ -17,7 +17,11 @@
   },
   "authored": {
     "by": "pagal",
+    "dateModified": "Pakeista {date}",
     "publishedDate": "Paskelbta {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Veikianti darbo grupė"
   },
   "content": {
     "discoverRelated": "Atraskite susijusį turinį",
@@ -236,6 +240,9 @@
       "previousSlide": "Ankstesnė skaidrė",
       "slideLabel": "Skaidrė {slide} iš {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Esantis"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

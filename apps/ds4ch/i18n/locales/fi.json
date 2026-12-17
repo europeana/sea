@@ -17,7 +17,11 @@
   },
   "authored": {
     "by": "by",
+    "dateModified": "Muokattu {date}",
     "publishedDate": "Julkaistu {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Työryhmä toiminnassa"
   },
   "content": {
     "discoverRelated": "Tutustu aiheeseen liittyvään sisältöön",
@@ -236,6 +240,9 @@
       "previousSlide": "Edellinen dia",
       "slideLabel": "Dia {slide} \/ {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Läsnä"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

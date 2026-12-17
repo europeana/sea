@@ -17,7 +17,11 @@
   },
   "authored": {
     "by": "ved",
+    "dateModified": "Ændret {date}",
     "publishedDate": "Offentliggjort {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Taskforce i drift"
   },
   "content": {
     "discoverRelated": "Opdag relateret indhold",
@@ -236,6 +240,9 @@
       "previousSlide": "Forrige slide",
       "slideLabel": "Slide {slide} af {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Til stede"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

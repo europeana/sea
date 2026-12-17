@@ -17,7 +17,11 @@
   },
   "authored": {
     "by": "de",
+    "dateModified": "Modificat {date}",
     "publishedDate": "Publicat {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Grup operativ în acțiune"
   },
   "content": {
     "discoverRelated": "Descoperiți conținuturi conexe",
@@ -236,6 +240,9 @@
       "previousSlide": "Diapozitivul anterior",
       "slideLabel": "Diapozitiv {slide} de {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Prezent"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",
