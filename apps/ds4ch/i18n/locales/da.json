@@ -2,6 +2,8 @@
   "actions": {
     "close": "luk",
     "downloadFile": "hent {file}",
+    "email": "E-mail",
+    "linkedIn": "LinkedIn-profil",
     "selectLanguage": "(Vælg dit sprog)",
     "share": "Del",
     "shareOn": "Del på {social}"
@@ -15,7 +17,11 @@
   },
   "authored": {
     "by": "ved",
+    "dateModified": "Ændret {date}",
     "publishedDate": "Offentliggjort {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Taskforce i drift"
   },
   "content": {
     "discoverRelated": "Opdag relateret indhold",
@@ -152,7 +158,7 @@
   "footer": {
     "accessibility": "Tilgængelighed",
     "cookies": "Cookies",
-    "disclaimer": "Det fælles europæiske datarum for kulturarv er et EU-initiativ, der finansieres af EU's program for et digitalt Europa. Tjenesterne i datarummet, herunder dette websted, drives af et konsortium ledet af Europeana Foundation i henhold til en servicekontrakt med Europa-Kommissionen, kontraktnummer LC-01901432.",
+    "disclaimer": "Det fælles europæiske datarum for kulturarv er et EU-initiativ, der finansieres af EU's program for et digitalt Europa. Tjenesterne i datarummet, herunder dette websted, drives af et konsortium ledet af Europeana Foundation i henhold til en servicekontrakt med Europa-Kommissionen, kontraktnummer N° 300166489.",
     "footer": "Sidefod",
     "imageDescription": "Finansieret af Den Europæiske Union",
     "info": "Mere information",
@@ -200,6 +206,11 @@
     "pageNumber": "Side nummer",
     "previous": "Forrige"
   },
+  "person": {
+    "roleChair": "Formand",
+    "roleTreasurer": "Kasserer",
+    "roleViceChair": "Næstformand"
+  },
   "portal": "Portal",
   "project": "Projekt | Projekter",
   "projects": {
@@ -229,6 +240,9 @@
       "previousSlide": "Forrige slide",
       "slideLabel": "Slide {slide} af {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Til stede"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

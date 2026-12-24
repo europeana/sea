@@ -1,5 +1,6 @@
 <script setup>
 import { entryHasContentType } from "@/utils/contentful/index.js";
+import PersonAutomatedSection from "../Person/PersonAutomatedSection.vue";
 
 defineProps({
   section: {
@@ -67,6 +68,10 @@ const attributionFields = (fields) => {
     :description="section.text"
     :people="section.hasPartCollection?.items.filter(Boolean)"
     :show-contact-buttons="false"
+  />
+  <PersonAutomatedSection
+    v-else-if="entryHasContentType(section, 'AutomatedPersonGroup')"
+    :section="section"
   />
 </template>
 

@@ -35,6 +35,13 @@ const tags =
     ? page.value.categoriesCollection.items
     : null;
 
+const hasTaskForceTag = computed(() =>
+  tags?.some((tag) => tag.identifier === "task-force"),
+);
+const hasStartOrEndDate = computed(
+  () => page.value.startDate || page.value.endDate,
+);
+
 usePageMeta({
   title: page.value.name,
   description: page.value.description,
@@ -62,35 +69,80 @@ const truncatedAttachmentLabel = (attachment) => {
         <div class="col col-12 col-lg-8">
           <article>
             <!-- TODO: create separate component for 'published ... by ...' -->
-            <div class="published fw-bold d-block">
-              <time
-                v-if="page.datePublished"
-                class="d-inline-block"
-                data-qa="date"
-                :datetime="page.datePublished"
-              >
-                {{
-                  $t("authored.publishedDate", {
-                    date: $d(
-                      new Date(page.datePublished),
-                      "short",
-                      localeProperties.locale,
-                    ),
-                  })
-                }}
-              </time>
-              <span v-if="authors">
-                {{ ` ${$t("authored.by")} ` }}
+            <div class="published d-block">
+              <span class="fw-semibold">
+                <time
+                  v-if="page.datePublished"
+                  class="d-inline-block"
+                  data-qa="date published"
+                  :datetime="page.datePublished"
+                >
+                  {{
+                    $t("authored.publishedDate", {
+                      date: $d(
+                        new Date(page.datePublished),
+                        "short",
+                        localeProperties.locale,
+                      ),
+                    })
+                  }}
+                </time>
+                <template v-if="authors">
+                  <span>
+                    {{ ` ${$t("authored.by")} ` }}
+                  </span>
+                  <template v-for="(author, index) in authors" :key="index">
+                    <BlogAuthor
+                      class="author d-inline"
+                      :name="author.name"
+                      :organisation="author.affiliation"
+                      :url="author.url"
+                    />
+                  </template>
+                </template>
               </span>
-              <template v-for="(author, index) in authors" :key="index">
-                <BlogAuthor
-                  class="author d-inline"
-                  :name="author.name"
-                  :organisation="author.affiliation"
-                  :url="author.url"
-                />
+              <template v-if="page.dateModified">
+                •
+                <time
+                  class="d-inline-block modified"
+                  data-qa="date modified"
+                  :datetime="page.dateModified"
+                >
+                  {{
+                    $t("authored.dateModified", {
+                      date: $d(
+                        new Date(page.dateModified),
+                        "short",
+                        localeProperties.locale,
+                      ),
+                    })
+                  }}
+                </time>
               </template>
             </div>
+            <p
+              v-if="hasTaskForceTag && hasStartOrEndDate"
+              class="task-force-date-range"
+            >
+              <span class="fw-semibold me-1">
+                {{ $t("blogPost.taskForceInOperation") }}
+              </span>
+              <time>
+                {{
+                  $d(new Date(page.startDate), "short", localeProperties.locale)
+                }}
+                –
+                {{
+                  page.endDate
+                    ? $d(
+                        new Date(page.endDate),
+                        "short",
+                        localeProperties.locale,
+                      )
+                    : $t("time.present")
+                }}
+              </time>
+            </p>
             <div
               class="mt-3 mt-md-4 mb-4 pb-2 pt-md-2 py-4k-5 d-flex align-items-center"
             >
@@ -163,8 +215,22 @@ const truncatedAttachmentLabel = (attachment) => {
 .published {
   font-size: $font-size-base;
 
+  .modified {
+    color: $darkgrey-light;
+  }
+
   @media (min-width: $bp-4k) {
     font-size: $font-size-32;
+  }
+}
+
+.task-force-date-range {
+  font-size: $font-size-base;
+  margin-top: 2rem;
+
+  @media (min-width: $bp-4k) {
+    font-size: $font-size-32;
+    margin-top: 4rem;
   }
 }
 

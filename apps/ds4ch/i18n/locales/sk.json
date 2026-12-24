@@ -2,6 +2,8 @@
   "actions": {
     "close": "zatvoriť",
     "downloadFile": "stiahnuť {file}",
+    "email": "E-mail",
+    "linkedIn": "Profil na LinkedIn",
     "selectLanguage": "(Vyberte si jazyk)",
     "share": "Zdieľať",
     "shareOn": "Zdieľať na {social}"
@@ -15,7 +17,11 @@
   },
   "authored": {
     "by": "od",
+    "dateModified": "Upravené {date}",
     "publishedDate": "Zverejnené {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Pracovná skupina v akcii"
   },
   "content": {
     "discoverRelated": "Objavte súvisiaci obsah",
@@ -152,7 +158,7 @@
   "footer": {
     "accessibility": "Prístupnosť",
     "cookies": "Cookies",
-    "disclaimer": "Spoločný európsky dátový priestor pre kultúrne dedičstvo je iniciatívou Európskej únie financovanou z programu Európskej únie Digitálna Európa. Služby dátového priestoru vrátane tejto webovej stránky prevádzkuje konzorcium vedené nadáciou Europeana na základe zmluvy o poskytovaní služieb s Európskou komisiou, číslo zmluvy LC-01901432.",
+    "disclaimer": "Spoločný európsky dátový priestor pre kultúrne dedičstvo je iniciatívou Európskej únie financovanou z programu Európskej únie Digitálna Európa. Služby dátového priestoru vrátane tejto webovej stránky prevádzkuje konzorcium vedené nadáciou Europeana na základe zmluvy o poskytovaní služieb s Európskou komisiou, číslo zmluvy N° 300166489.",
     "footer": "Päta",
     "imageDescription": "Financované Európskou úniou",
     "info": "Viac informácií",
@@ -200,6 +206,11 @@
     "pageNumber": "Číslo strany",
     "previous": "Predchádzajúce"
   },
+  "person": {
+    "roleChair": "Predseda",
+    "roleTreasurer": "Pokladník",
+    "roleViceChair": "Podpredseda"
+  },
   "portal": "Portál",
   "project": "Projekt | Projekty",
   "projects": {
@@ -229,6 +240,9 @@
       "previousSlide": "Predchádzajúca snímka",
       "slideLabel": "Snímka {slide} z {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Prítomný"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

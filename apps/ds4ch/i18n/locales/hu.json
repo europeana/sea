@@ -2,6 +2,8 @@
   "actions": {
     "close": "bezárás",
     "downloadFile": "letöltés {file}",
+    "email": "E-mail",
+    "linkedIn": "LinkedIn-profil",
     "selectLanguage": "(Válassza ki a nyelvét)",
     "share": "Megosztás",
     "shareOn": "Megosztás a {social}"
@@ -15,7 +17,11 @@
   },
   "authored": {
     "by": "Szerző:",
+    "dateModified": "Módosítva: {date}",
     "publishedDate": "Közzétéve {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Munkacsoport működésben"
   },
   "content": {
     "discoverRelated": "Fedezze fel a kapcsolódó tartalmakat",
@@ -152,7 +158,7 @@
   "footer": {
     "accessibility": "Akadálymentesség",
     "cookies": "Sütik",
-    "disclaimer": "A közös európai kulturális örökségadat-tér az Európai Unió kezdeményezése, amelyet az EU Digitális Európa programja finanszíroz. Az adattér szolgáltatásait, beleértve ezt a weboldalt is, az Europeana Alapítvány által vezetett konzorcium működteti az Európai Bizottsággal kötött szolgáltatási szerződés alapján, szerződésszám: LC-01901432.",
+    "disclaimer": "A közös európai kulturális örökségadat-tér az Európai Unió kezdeményezése, amelyet az EU Digitális Európa programja finanszíroz. Az adattér szolgáltatásait, beleértve ezt a weboldalt is, az Europeana Alapítvány által vezetett konzorcium működteti az Európai Bizottsággal kötött szolgáltatási szerződés alapján, szerződésszám: N° 300166489.",
     "footer": "Lábléc",
     "imageDescription": "Az Európai Unió támogatásával",
     "info": "További információ",
@@ -200,6 +206,11 @@
     "pageNumber": "Oldalszám",
     "previous": "Előző"
   },
+  "person": {
+    "roleChair": "Elnök",
+    "roleTreasurer": "Pénztáros",
+    "roleViceChair": "Alelnök"
+  },
   "portal": "Portál",
   "project": "Projekt | Projektek",
   "projects": {
@@ -229,6 +240,9 @@
       "previousSlide": "Előző dia",
       "slideLabel": "{slide} dia a {totalSlides} diából"
     }
+  },
+  "time": {
+    "present": "Jelen"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

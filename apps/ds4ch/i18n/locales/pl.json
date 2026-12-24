@@ -2,6 +2,8 @@
   "actions": {
     "close": "zamknij",
     "downloadFile": "ściągnij {file}",
+    "email": "E-mail",
+    "linkedIn": "Profil LinkedIn",
     "selectLanguage": "(Wybierz swój język)",
     "share": "Udostępnij",
     "shareOn": "Udostępnij na {social}"
@@ -15,7 +17,11 @@
   },
   "authored": {
     "by": "przez",
+    "dateModified": "Zmodyfikowano {date}",
     "publishedDate": "Opublikowano {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Zespół zadaniowy w działaniu"
   },
   "content": {
     "discoverRelated": "Odkryj powiązane treści",
@@ -152,7 +158,7 @@
   "footer": {
     "accessibility": "Dostępność",
     "cookies": "Pliki cookie",
-    "disclaimer": "Wspólna europejska przestrzeń danych dla dziedzictwa kulturowego jest inicjatywą Unii Europejskiej, finansowaną z programu Cyfrowa Europa Unii Europejskiej. Usługi przestrzeni danych, w tym ta strona internetowa, są obsługiwane przez konsorcjum pod przewodnictwem Fundacji Europeana na podstawie umowy o świadczenie usług z Komisją Europejską, numer umowy LC-01901432.",
+    "disclaimer": "Wspólna europejska przestrzeń danych dla dziedzictwa kulturowego jest inicjatywą Unii Europejskiej, finansowaną z programu Cyfrowa Europa Unii Europejskiej. Usługi przestrzeni danych, w tym ta strona internetowa, są obsługiwane przez konsorcjum pod przewodnictwem Fundacji Europeana na podstawie umowy o świadczenie usług z Komisją Europejską, numer umowy N° 300166489.",
     "footer": "Stopka",
     "imageDescription": "Finansowane przez Unię Europejską",
     "info": "Więcej informacji",
@@ -200,6 +206,11 @@
     "pageNumber": "Numer strony",
     "previous": "Poprzedni"
   },
+  "person": {
+    "roleChair": "Przewodniczący",
+    "roleTreasurer": "Skarbnik",
+    "roleViceChair": "Wiceprzewodniczący"
+  },
   "portal": "Portal",
   "project": "Projekt | Projekty",
   "projects": {
@@ -229,6 +240,9 @@
       "previousSlide": "Poprzedni slajd",
       "slideLabel": "Slajd {slide} z {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Obecny"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

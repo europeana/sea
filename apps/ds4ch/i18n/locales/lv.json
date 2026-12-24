@@ -2,6 +2,8 @@
   "actions": {
     "close": "aizvērt",
     "downloadFile": "lejupielādēt {file}",
+    "email": "E-pasts",
+    "linkedIn": "LinkedIn profils",
     "selectLanguage": "(Izvēlieties savu valodu)",
     "share": "Dalīties",
     "shareOn": "Dalīties {social}"
@@ -15,7 +17,11 @@
   },
   "authored": {
     "by": "autors",
+    "dateModified": "Mainīts {date}",
     "publishedDate": "Publicēts {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Darba grupa darbojas"
   },
   "content": {
     "discoverRelated": "Atklājiet saistītu saturu",
@@ -152,7 +158,7 @@
   "footer": {
     "accessibility": "Pieejamība",
     "cookies": "Sīkdatnes",
-    "disclaimer": "Kopējā Eiropas kultūras mantojuma datu telpa ir Eiropas Savienības iniciatīva, ko finansē Eiropas Savienības programma \"Digitālā Eiropa\". Datu telpas pakalpojumus, tostarp šo tīmekļa vietni, pārvalda konsorcijs, ko vada Europeana fonds saskaņā ar pakalpojumu līgumu ar Eiropas Komisiju, līguma numurs LC-01901432.",
+    "disclaimer": "Kopējā Eiropas kultūras mantojuma datu telpa ir Eiropas Savienības iniciatīva, ko finansē Eiropas Savienības programma \"Digitālā Eiropa\". Datu telpas pakalpojumus, tostarp šo tīmekļa vietni, pārvalda konsorcijs, ko vada Europeana fonds saskaņā ar pakalpojumu līgumu ar Eiropas Komisiju, līguma numurs N° 300166489.",
     "footer": "Kājene",
     "imageDescription": "Finansē Eiropas Savienība",
     "info": "Vairāk informācijas",
@@ -200,6 +206,11 @@
     "pageNumber": "Lapas numurs",
     "previous": "Iepriekšējais"
   },
+  "person": {
+    "roleChair": "Priekšsēdētājs",
+    "roleTreasurer": "Kasieris",
+    "roleViceChair": "Priekšsēdētāja vietnieks"
+  },
   "portal": "Portāls",
   "project": "Projekts | Projekti",
   "projects": {
@@ -229,6 +240,9 @@
       "previousSlide": "Iepriekšējais slaids",
       "slideLabel": "Slaids {slide} no {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Klātesošs"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

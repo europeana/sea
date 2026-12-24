@@ -17,7 +17,11 @@
   },
   "authored": {
     "by": "by",
+    "dateModified": "Modified {date}",
     "publishedDate": "Published {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Task force in operation"
   },
   "content": {
     "discoverRelated": "Discover related content",
@@ -154,7 +158,7 @@
   "footer": {
     "accessibility": "Accessibility",
     "cookies": "Cookies",
-    "disclaimer": "The common European data space for cultural heritage is an initiative of the European Union, financed by the European Union’s Digital Europe Programme. The data space services, including this website, are operated by a consortium led by the Europeana Foundation under a service contract with the European Commission, contract number LC-01901432.",
+    "disclaimer": "The common European data space for cultural heritage is an initiative of the European Union, financed by the European Union’s Digital Europe Programme. The data space services, including this website, are operated by a consortium led by the Europeana Foundation under a service contract with the European Commission, contract number N° 300166489.",
     "footer": "Footer",
     "imageDescription": "Funded by the European Union",
     "info": "More info",
@@ -202,6 +206,11 @@
     "pageNumber": "Page number",
     "previous": "Previous"
   },
+  "person": {
+    "roleChair": "Chair",
+    "roleTreasurer": "Treasurer",
+    "roleViceChair": "Vice chair"
+  },
   "portal": "Portal",
   "project": "Project | Projects",
   "projects": {
@@ -231,6 +240,9 @@
       "previousSlide": "Previous slide",
       "slideLabel": "Slide {slide} of {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Present"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

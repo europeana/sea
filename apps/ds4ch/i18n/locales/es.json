@@ -2,6 +2,8 @@
   "actions": {
     "close": "cerrar",
     "downloadFile": "descargar {file}",
+    "email": "Correo electrónico",
+    "linkedIn": "Perfil de LinkedIn",
     "selectLanguage": "(Seleccione su idioma)",
     "share": "Compartir",
     "shareOn": "Compartir en {social}"
@@ -15,7 +17,11 @@
   },
   "authored": {
     "by": "por",
+    "dateModified": "Modificado {date}",
     "publishedDate": "Publicado {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Grupo de trabajo en funcionamiento"
   },
   "content": {
     "discoverRelated": "Descubre contenido relacionado",
@@ -152,7 +158,7 @@
   "footer": {
     "accessibility": "Accesibilidad",
     "cookies": "Cookies",
-    "disclaimer": "El espacio común europeo de datos para el patrimonio cultural es una iniciativa de la Unión Europea, financiada por el Programa Europa Digital de la Unión Europea. Los servicios del espacio de datos, incluido este sitio web, son gestionados por un consorcio liderado por la Fundación Europeana en virtud de un contrato de servicios con la Comisión Europea, número de contrato LC-01901432.",
+    "disclaimer": "El espacio común europeo de datos para el patrimonio cultural es una iniciativa de la Unión Europea, financiada por el Programa Europa Digital de la Unión Europea. Los servicios del espacio de datos, incluido este sitio web, son gestionados por un consorcio liderado por la Fundación Europeana en virtud de un contrato de servicios con la Comisión Europea, número de contrato N° 300166489.",
     "footer": "Pie de página",
     "imageDescription": "Financiado por la Unión Europea",
     "info": "Más información",
@@ -200,6 +206,11 @@
     "pageNumber": "Número de página",
     "previous": "Anterior"
   },
+  "person": {
+    "roleChair": "Presidente",
+    "roleTreasurer": "Tesorero",
+    "roleViceChair": "Vicepresidente"
+  },
   "portal": "Portal",
   "project": "Proyecto | Proyectos",
   "projects": {
@@ -229,6 +240,9 @@
       "previousSlide": "Diapositiva anterior",
       "slideLabel": "Diapositiva {slide} de {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Presente"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

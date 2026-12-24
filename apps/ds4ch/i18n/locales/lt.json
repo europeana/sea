@@ -2,6 +2,8 @@
   "actions": {
     "close": "uždaryti",
     "downloadFile": "parsisiųsti {file}",
+    "email": "El. paštas",
+    "linkedIn": "„LinkedIn\" profilis",
     "selectLanguage": "(Pasirinkite kalbą)",
     "share": "Dalintis",
     "shareOn": "Dalintis {social}"
@@ -15,7 +17,11 @@
   },
   "authored": {
     "by": "pagal",
+    "dateModified": "Pakeista {date}",
     "publishedDate": "Paskelbta {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Veikianti darbo grupė"
   },
   "content": {
     "discoverRelated": "Atraskite susijusį turinį",
@@ -152,7 +158,7 @@
   "footer": {
     "accessibility": "Prieinamumas",
     "cookies": "Slapukai",
-    "disclaimer": "Europos bendra kultūros paveldo duomenų erdvė yra Europos Sąjungos iniciatyva, finansuojama pagal Europos Sąjungos Skaitmeninės Europos programą. Duomenų erdvės paslaugas, įskaitant šią interneto svetainę, teikia Europeana fondo vadovaujamas konsorciumas pagal paslaugų sutartį su Europos Komisija, sutarties numeris LC-01901432.",
+    "disclaimer": "Europos bendra kultūros paveldo duomenų erdvė yra Europos Sąjungos iniciatyva, finansuojama pagal Europos Sąjungos Skaitmeninės Europos programą. Duomenų erdvės paslaugas, įskaitant šią interneto svetainę, teikia Europeana fondo vadovaujamas konsorciumas pagal paslaugų sutartį su Europos Komisija, sutarties numeris N° 300166489.",
     "footer": "Poraštė",
     "imageDescription": "Finansuoja Europos Sąjunga",
     "info": "Daugiau informacijos",
@@ -200,6 +206,11 @@
     "pageNumber": "Puslapio numeris",
     "previous": "Ankstesnis"
   },
+  "person": {
+    "roleChair": "Pirmininkas",
+    "roleTreasurer": "Iždininkas",
+    "roleViceChair": "Pirmininko pavaduotojas"
+  },
   "portal": "Portalas",
   "project": "Projektas | Projektai",
   "projects": {
@@ -229,6 +240,9 @@
       "previousSlide": "Ankstesnė skaidrė",
       "slideLabel": "Skaidrė {slide} iš {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Esantis"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

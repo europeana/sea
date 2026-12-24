@@ -2,6 +2,8 @@
   "actions": {
     "close": "fechar",
     "downloadFile": "descarregar {file}",
+    "email": "E-mail",
+    "linkedIn": "Perfil do LinkedIn",
     "selectLanguage": "(Selecione o seu idioma)",
     "share": "Partilhar",
     "shareOn": "Partilhe em {social}"
@@ -15,7 +17,11 @@
   },
   "authored": {
     "by": "por",
+    "dateModified": "Modificado {date}",
     "publishedDate": "Publicado {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Força-tarefa em operação"
   },
   "content": {
     "discoverRelated": "Descubra conteúdo relacionado",
@@ -152,7 +158,7 @@
   "footer": {
     "accessibility": "Acessibilidade",
     "cookies": "Cookies",
-    "disclaimer": "O espaço comum europeu de dados para o património cultural é uma iniciativa da União Europeia, financiada pelo Programa Europa Digital da União Europeia. Os serviços do espaço de dados, incluindo este site, são operados por um consórcio liderado pela Fundação Europeana ao abrigo de um contrato de prestação de serviços com a Comissão Europeia, número de contrato LC-01901432.",
+    "disclaimer": "O espaço comum europeu de dados para o património cultural é uma iniciativa da União Europeia, financiada pelo Programa Europa Digital da União Europeia. Os serviços do espaço de dados, incluindo este site, são operados por um consórcio liderado pela Fundação Europeana ao abrigo de um contrato de prestação de serviços com a Comissão Europeia, número de contrato N° 300166489.",
     "footer": "Rodapé",
     "imageDescription": "Financiado pela União Europeia",
     "info": "Mais informações",
@@ -200,6 +206,11 @@
     "pageNumber": "Número de página",
     "previous": "Anterior"
   },
+  "person": {
+    "roleChair": "Presidente",
+    "roleTreasurer": "Tesoureiro",
+    "roleViceChair": "Vice-presidente"
+  },
   "portal": "Portal",
   "project": "Projeto | Projetos",
   "projects": {
@@ -229,6 +240,9 @@
       "previousSlide": "Slide anterior",
       "slideLabel": "Slide {slide} de {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Presente"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

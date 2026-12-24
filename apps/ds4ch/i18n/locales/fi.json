@@ -2,6 +2,8 @@
   "actions": {
     "close": "sulje",
     "downloadFile": "lataa {file}",
+    "email": "Sähköposti",
+    "linkedIn": "LinkedIn-profiili",
     "selectLanguage": "(Valitse kielesi)",
     "share": "Jaa",
     "shareOn": "Jaa {social}"
@@ -15,7 +17,11 @@
   },
   "authored": {
     "by": "by",
+    "dateModified": "Muokattu {date}",
     "publishedDate": "Julkaistu {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Työryhmä toiminnassa"
   },
   "content": {
     "discoverRelated": "Tutustu aiheeseen liittyvään sisältöön",
@@ -152,7 +158,7 @@
   "footer": {
     "accessibility": "Saavutettavuus",
     "cookies": "Evästeet",
-    "disclaimer": "Kulttuuriperinnön yhteinen eurooppalainen data-avaruus on Euroopan unionin aloite, jota rahoitetaan Euroopan unionin Digitaalinen Eurooppa -ohjelmasta. Data-avaruuspalveluja, mukaan lukien tämä verkkosivusto, ylläpitää Europeana-säätiön johtama konsortio Euroopan komission kanssa tehdyn palvelusopimuksen nojalla, sopimusnumero LC-01901432.",
+    "disclaimer": "Kulttuuriperinnön yhteinen eurooppalainen data-avaruus on Euroopan unionin aloite, jota rahoitetaan Euroopan unionin Digitaalinen Eurooppa -ohjelmasta. Data-avaruuspalveluja, mukaan lukien tämä verkkosivusto, ylläpitää Europeana-säätiön johtama konsortio Euroopan komission kanssa tehdyn palvelusopimuksen nojalla, sopimusnumero N° 300166489.",
     "footer": "Alatunniste",
     "imageDescription": "Euroopan unionin rahoittama",
     "info": "Lisätietoja",
@@ -200,6 +206,11 @@
     "pageNumber": "Sivunumero",
     "previous": "Edellinen"
   },
+  "person": {
+    "roleChair": "Puheenjohtaja",
+    "roleTreasurer": "Rahastonhoitaja",
+    "roleViceChair": "Varapuheenjohtaja"
+  },
   "portal": "Portaali",
   "project": "Projekti | Projektit",
   "projects": {
@@ -229,6 +240,9 @@
       "previousSlide": "Edellinen dia",
       "slideLabel": "Dia {slide} \/ {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Läsnä"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

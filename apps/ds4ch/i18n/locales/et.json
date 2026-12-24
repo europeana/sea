@@ -2,6 +2,8 @@
   "actions": {
     "close": "Sulge",
     "downloadFile": "lae alla {file}",
+    "email": "E-post",
+    "linkedIn": "LinkedIni profiil",
     "selectLanguage": "(Vali oma keel)",
     "share": "Jaga",
     "shareOn": "Jaga {social}"
@@ -15,7 +17,11 @@
   },
   "authored": {
     "by": "poolt",
+    "dateModified": "Muudetud {date}",
     "publishedDate": "Avaldatud {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Töörühm tegutseb"
   },
   "content": {
     "discoverRelated": "Avasta seotud sisu",
@@ -152,7 +158,7 @@
   "footer": {
     "accessibility": "Juurdepääsetavus",
     "cookies": "Küpsised",
-    "disclaimer": "Ühine Euroopa kultuuripärandi andmeruum on Euroopa Liidu algatus, mida rahastatakse Euroopa Liidu programmi Digitaalne Euroopa kaudu. Andmeruumi teenuseid, sealhulgas seda veebisaiti, haldab konsortsium, mida juhib Europeana Fond Euroopa Komisjoni teenuslepingu alusel, lepingu number LC-01901432.",
+    "disclaimer": "Ühine Euroopa kultuuripärandi andmeruum on Euroopa Liidu algatus, mida rahastatakse Euroopa Liidu programmi Digitaalne Euroopa kaudu. Andmeruumi teenuseid, sealhulgas seda veebisaiti, haldab konsortsium, mida juhib Europeana Fond Euroopa Komisjoni teenuslepingu alusel, lepingu number N° 300166489.",
     "footer": "Jalus",
     "imageDescription": "Rahastab Euroopa Liit",
     "info": "Rohkem infot",
@@ -200,6 +206,11 @@
     "pageNumber": "Lehekülje number",
     "previous": "Eelmine"
   },
+  "person": {
+    "roleChair": "Esimees",
+    "roleTreasurer": "Laekur",
+    "roleViceChair": "Aseesimees"
+  },
   "portal": "Portaal",
   "project": "Projekt | Projektid",
   "projects": {
@@ -229,6 +240,9 @@
       "previousSlide": "Eelmine slaid",
       "slideLabel": "Slaid {slide} \/ {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Kohal"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",

@@ -2,6 +2,8 @@
   "actions": {
     "close": "închidere",
     "downloadFile": "descărcare {file}",
+    "email": "E-mail",
+    "linkedIn": "Profil LinkedIn",
     "selectLanguage": "(Selectați limba)",
     "share": "Distribuiți",
     "shareOn": "Distribuie pe {social}"
@@ -15,7 +17,11 @@
   },
   "authored": {
     "by": "de",
+    "dateModified": "Modificat {date}",
     "publishedDate": "Publicat {date}"
+  },
+  "blogPost": {
+    "taskForceInOperation": "Grup operativ în acțiune"
   },
   "content": {
     "discoverRelated": "Descoperiți conținuturi conexe",
@@ -152,7 +158,7 @@
   "footer": {
     "accessibility": "Accesibilitate",
     "cookies": "Cookie-uri",
-    "disclaimer": "Spațiul european comun de date pentru patrimoniul cultural este o inițiativă a Uniunii Europene, finanțată de Programul Europa digitală al Uniunii Europene. Serviciile de spațiu de date, inclusiv acest site web, sunt operate de un consorțiu condus de Fundația Europeana în cadrul unui contract de servicii cu Comisia Europeană, numărul contractului LC-01901432.",
+    "disclaimer": "Spațiul european comun de date pentru patrimoniul cultural este o inițiativă a Uniunii Europene, finanțată de Programul Europa digitală al Uniunii Europene. Serviciile de spațiu de date, inclusiv acest site web, sunt operate de un consorțiu condus de Fundația Europeana în cadrul unui contract de servicii cu Comisia Europeană, numărul contractului N° 300166489",
     "footer": "Subsol",
     "imageDescription": "Finanțat de Uniunea Europeană",
     "info": "Mai multe informații",
@@ -200,6 +206,11 @@
     "pageNumber": "Numărul paginii",
     "previous": "Anterior"
   },
+  "person": {
+    "roleChair": "Președinte",
+    "roleTreasurer": "Trezorier",
+    "roleViceChair": "Vicepreședinte"
+  },
   "portal": "Portal",
   "project": "Proiect | Proiecte",
   "projects": {
@@ -229,6 +240,9 @@
       "previousSlide": "Diapozitivul anterior",
       "slideLabel": "Diapozitiv {slide} de {totalSlides}"
     }
+  },
+  "time": {
+    "present": "Prezent"
   },
   "training": {
     "dateRange": "{startDate} - {endDate}",
