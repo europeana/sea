@@ -9,7 +9,7 @@
   "license": "EUPL-1.2",
   "type": "module",
   "scripts": {
-    "build": "rimraf dist && rollup -c",
+    "build": "rimraf dist && tsc && rollup -c && rimraf dist/esm dist/types",
     "test": "vitest"
   },
   "main": "dist/index.cjs",
@@ -32,6 +32,7 @@
     "@types/node": "catalog:types",
     "rimraf": "catalog:",
     "rollup": "catalog:rollup4",
+    "rollup-plugin-dts": "catalog:rollup4",
     "typescript": "catalog:typescript5",
     "vite-tsconfig-paths": "catalog:vite7"
   }

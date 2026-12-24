@@ -1,20 +1,19 @@
 import { nodeResolve } from "@rollup/plugin-node-resolve";
-import typescript from "@rollup/plugin-typescript";
 import terser from "@rollup/plugin-terser";
+import dts from "rollup-plugin-dts";
 
-export default {
-  input: "./src/index.ts",
-  output: [
-    {
-      file: "./dist/index.cjs",
-      format: "cjs",
-      sourcemap: true,
-    },
-    {
-      file: "./dist/index.mjs",
-      format: "esm",
-      sourcemap: true,
-    },
-  ],
-  plugins: [nodeResolve(), typescript(), terser()],
-};
+export default [
+  {
+    input: "./dist/esm/index.js",
+    output: [
+      { file: "./dist/index.cjs", format: "cjs", sourcemap: true },
+      { file: "./dist/index.mjs", format: "esm", sourcemap: true },
+    ],
+    plugins: [nodeResolve(), terser()],
+  },
+  {
+    input: "./dist/types/index.d.ts",
+    output: { file: "./dist/index.d.ts", format: "esm" },
+    plugins: [dts()],
+  },
+];
