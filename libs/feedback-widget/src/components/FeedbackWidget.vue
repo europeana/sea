@@ -4,6 +4,7 @@ import { computed, defineProps, provide, ref, watch } from "vue";
 import { createI18n } from "../utils/i18n";
 import * as messages from "../locales/index";
 import type { FeedbackWidgetConfig } from "../config";
+import { configProps } from "../config";
 import { configInjectionKey, i18nInjectionKey } from "../utils/injectionKeys";
 
 import FeedbackButton from "../components/FeedbackButton.vue";
@@ -27,10 +28,10 @@ const liveConfig = computed<FeedbackWidgetConfig>(() => {
     return sharedConfig as unknown as FeedbackWidgetConfig;
   }
   return {
-    apiUrl: props.apiUrl,
-    fallbackLocale: props.fallbackLocale,
-    faqUrl: props.faqUrl,
-    locale: props.locale,
+    apiUrl: props.apiUrl ?? configProps.apiUrl.default,
+    fallbackLocale: props.fallbackLocale ?? configProps.fallbackLocale.default,
+    faqUrl: props.faqUrl ?? configProps.faqUrl.default,
+    locale: props.locale ?? configProps.locale.default,
   };
 });
 
