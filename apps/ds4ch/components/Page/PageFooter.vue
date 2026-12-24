@@ -1,5 +1,5 @@
 <script setup>
-import FeedbackWidget from "@europeana/feedback-widget";
+import { FeedbackWidget } from "@europeana/feedback-widget";
 import "@europeana/feedback-widget/css";
 
 import contentfulLogoSrc from "@europeana/style/img/supporting-technical-partners/Contentful-logo.svg";
