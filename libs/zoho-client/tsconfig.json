@@ -1,18 +1,17 @@
 {
   "compilerOptions": {
-    "composite": true,
     "declaration": true,
-    "declarationDir": "./dist",
+    "declarationDir": "./dist/types",
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "lib": ["ESNext"],
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
-    "outDir": "./dist",
-    "rootDir": "./src",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "outDir": "./dist/esm",
     "sourceMap": true,
     "strict": true,
-    "target": "esnext"
+    "target": "ESNext"
   },
   "include": ["src/**/*"]
 }
