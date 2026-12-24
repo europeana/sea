@@ -40,6 +40,6 @@ onMounted(() => {
     >
       Clear
     </button>
-    <DocumentBrowser v-model="field" :select="true" :url="url" />
+    <DocumentBrowserWrapper v-model="field" :select="true" :url="url" />
   </div>
 </template>

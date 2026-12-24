@@ -1,0 +1,145 @@
+// Nest all styles inside container class to inherit bootstrap and prevent leaking to page
+.europeana-document-browser-container {
+  @import "@europeana/style/scss/variables";
+  @import "@europeana/style/scss/icon-font";
+
+  .accordion {
+    --bs-accordion-active-bg: transparent;
+    --bs-accordion-active-color: #{$black};
+    --bs-accordion-btn-focus-box-shadow: none;
+    --bs-border-color: #{$lightgrey};
+    border-top: 1px solid $lightbluemagenta;
+    font-size: $font-size-small;
+
+    @media (min-width: $bp-small) {
+      border-top-width: 2px;
+    }
+
+    @media (min-width: $bp-4k) {
+      font-size: calc(var(--bp-4k-increment) * $font-size-small);
+      border-top-width: calc(var(--bp-4k-increment) * 2px);
+    }
+
+    // Remove top border from nested accordions
+    .accordion {
+      border-top: none;
+    }
+  }
+
+  .accordion-button {
+    font-weight: 600;
+    font-size: $font-size-small;
+    word-wrap: anywhere;
+
+    @media (min-width: $bp-4k) {
+      font-size: calc(var(--bp-4k-increment) * $font-size-small);
+    }
+
+    &:not(.collapsed) {
+      font-weight: 700;
+      box-shadow: none;
+    }
+
+    .icon-chevron {
+      font-size: 0.425rem;
+      line-height: 3;
+      transition: var(--bs-accordion-btn-icon-transition);
+      color: $darkgrey-light;
+
+      @media (min-width: $bp-4k) {
+        font-size: calc(var(--bp-4k-increment) * 0.425rem);
+      }
+    }
+
+    .icon-folder {
+      font-size: 1.125rem;
+      color: $darkgrey-light;
+      line-height: 1.125;
+
+      @media (min-width: $bp-4k) {
+        font-size: calc(var(--bp-4k-increment) * 1.125rem);
+      }
+    }
+
+    &:not(.collapsed) .icon-chevron {
+      transform: var(--bs-accordion-btn-icon-transform);
+    }
+
+    // Remove bs chevron element
+    &:after {
+      content: none;
+    }
+  }
+
+  .accordion-item {
+    border: none;
+    border-bottom: 1px solid var(--bs-border-color);
+
+    @media (min-width: $bp-4k) {
+      border-bottom-width: calc(var(--bp-4k-increment) * 1px);
+    }
+
+    // Add margin-left only to nested accordions
+    .accordion-item {
+      margin-left: 0.75rem;
+
+      @media (min-width: $bp-4k) {
+        margin-left: calc(var(--bp-4k-increment) * 0.75rem);
+      }
+    }
+  }
+
+  .accordion-body {
+    padding: 0;
+    margin: 0 0 0.75rem 2rem;
+    border-left: 1px solid var(--bs-border-color);
+
+    @media (min-width: $bp-4k) {
+      margin-right: calc(var(--bp-4k-increment) * 0.75rem);
+      margin-bottom: calc(var(--bp-4k-increment) * 2rem);
+      border-left-width: calc(var(--bp-4k-increment) * 1px);
+    }
+  }
+
+  .file-link {
+    .link-text {
+      text-decoration: none;
+      word-wrap: anywhere;
+    }
+
+    a:hover .link-text {
+      text-decoration: underline;
+    }
+
+    .file-info {
+      color: $darkgrey-light;
+      font-size: $font-size-extrasmall;
+
+      @media (min-width: $bp-4k) {
+        font-size: calc(var(--bp-4k-increment) * $font-size-extrasmall);
+      }
+    }
+
+    .icon-file {
+      font-size: $font-size-base;
+      color: $darkgrey-light;
+      line-height: 1.5;
+
+      @media (min-width: $bp-4k) {
+        font-size: calc(var(--bp-4k-increment) * $font-size-base);
+      }
+    }
+
+    .icon-download-circle {
+      font-size: 1.5rem;
+
+      @media (min-width: $bp-4k) {
+        font-size: calc(var(--bp-4k-increment) * 1.5rem);
+      }
+    }
+  }
+
+  .error-message {
+    color: $darkgrey-light;
+  }
+}

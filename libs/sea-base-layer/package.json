@@ -10,6 +10,9 @@
   "scripts": {
     "postinstall": "nuxt prepare"
   },
+  "dependencies": {
+    "@europeana/document-browser": "workspace:*"
+  },
   "devDependencies": {
     "@elastic/apm-rum-vue": "2.1.15",
     "@europeana/feedback-widget": "0.5.6",

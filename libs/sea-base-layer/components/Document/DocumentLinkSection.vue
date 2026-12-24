@@ -17,7 +17,7 @@ const props = defineProps({
       <h2 v-if="props.headline">
         {{ props.headline }}
       </h2>
-      <DocumentBrowser :url="props.url" />
+      <DocumentBrowserWrapper :url="props.url" />
     </div>
   </div>
 </template>

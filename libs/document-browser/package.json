@@ -1,0 +1,45 @@
+{
+  "name": "@europeana/document-browser",
+  "version": "0.1.0",
+  "description": "Vue 3 component for browsing and displaying file directories.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/europeana/sea"
+  },
+  "license": "EUPL-1.2",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "@europeana/source": "./src/index.js",
+      "import": "./dist/europeana-document-browser.js"
+    },
+    "./css": {
+      "@europeana/source": "./src/assets/style.scss",
+      "import": "./dist/europeana-document-browser.css"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@europeana/style": "catalog:",
+    "filesize": "11.0.35"
+  },
+  "devDependencies": {
+    "@vue/test-utils": "catalog:vue3",
+    "@vitejs/plugin-vue": "catalog:vite7",
+    "vitest": "catalog:vitest4",
+    "vite": "catalog:vite7"
+  },
+  "peerDependencies": {
+    "bootstrap": "catalog:",
+    "vue": "catalog:vue3"
+  }
+}
