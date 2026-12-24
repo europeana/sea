@@ -595,6 +595,34 @@ importers:
         specifier: 5.5.3
         version: 5.5.3(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.68.9)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.46(typescript@5.9.3))
 
+  libs/document-browser:
+    dependencies:
+      '@europeana/style':
+        specifier: 'catalog:'
+        version: 2.39.6
+      bootstrap:
+        specifier: 'catalog:'
+        version: 5.3.9(@popperjs/core@2.11.8)
+      filesize:
+        specifier: 11.0.35
+        version: 11.0.35
+      vue:
+        specifier: catalog:vue3
+        version: 3.5.46(typescript@5.9.3)
+    devDependencies:
+      '@vitejs/plugin-vue':
+        specifier: catalog:vite7
+        version: 6.0.11(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.46(typescript@5.9.3))
+      '@vue/test-utils':
+        specifier: catalog:vue3
+        version: 2.6.0(@vue/compiler-dom@3.5.46)(@vue/server-renderer@3.5.46)(vue@3.5.46(typescript@5.9.3))
+      vite:
+        specifier: catalog:vite7
+        version: 7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)
+      vitest:
+        specifier: catalog:vitest4
+        version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(happy-dom@21.0.4)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
+
   libs/i18n-euvoc-country:
     devDependencies:
       '@rollup/plugin-json':
@@ -660,6 +688,10 @@ importers:
         version: 3.6.1(sass@1.108.2)(typescript@5.9.3)(vue@3.5.46(typescript@5.9.3))
 
   libs/sea-base-layer:
+    dependencies:
+      '@europeana/document-browser':
+        specifier: workspace:*
+        version: link:../document-browser
     devDependencies:
       '@elastic/apm-rum-vue':
         specifier: 2.1.15

@@ -16,6 +16,16 @@ export default defineNuxtConfig({
     },
   },
 
+  nitro: {
+    exportConditions: [
+      "@europeana/source",
+      "node",
+      "import",
+      "require",
+      "default",
+    ],
+  },
+
   runtimeConfig: {
     public: {
       baseUrl: "",

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Europeana Document Browser</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <style>
+      body {
+        margin: 0;
+        padding: 2rem;
+      }
+      #document-browser-container {
+        max-width: 600px;
+      }
+    </style>
+    <div id="document-browser-container" />
+    <script type="module">
+      import "./src/assets/style.scss";
+      import { DocumentBrowserWrapper } from "./src/index.js";
+
+      new DocumentBrowserWrapper("#document-browser-container", {
+        url: "https://pro.europeana.eu/files/",
+      });
+    </script>
+  </body>
+</html>

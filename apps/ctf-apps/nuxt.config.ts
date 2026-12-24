@@ -14,6 +14,16 @@ export default defineNuxtConfig({
 
   plugins: ["@europeana/sea-base-layer/plugins/client/bootstrap.client.ts"],
 
+  nitro: {
+    exportConditions: [
+      "@europeana/source",
+      "node",
+      "import",
+      "require",
+      "default",
+    ],
+  },
+
   vite: {
     css: {
       preprocessorOptions: {
@@ -26,6 +36,15 @@ export default defineNuxtConfig({
             "if-function",
           ],
         },
+      },
+    },
+    resolve: {
+      conditions: ["@europeana/source"],
+    },
+    ssr: {
+      resolve: {
+        conditions: ["@europeana/source"],
+        externalConditions: ["@europeana/source"],
       },
     },
   },

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@nuxtjs/storybook";
 import { http, HttpResponse } from "msw";
-import DocumentBrowser from "./DocumentBrowser.vue";
+import DocumentBrowserWrapper from "./DocumentBrowserWrapper.vue";
 
 const mockResponse = [
   {
@@ -32,8 +32,8 @@ const mockResponse = [
 ];
 
 const meta = {
-  component: DocumentBrowser,
-} satisfies Meta<typeof DocumentBrowser>;
+  component: DocumentBrowserWrapper,
+} satisfies Meta<typeof DocumentBrowserWrapper>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
