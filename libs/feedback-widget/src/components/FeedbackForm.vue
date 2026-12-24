@@ -88,6 +88,15 @@ const postFeedbackMessage = () => {
     postData.email = email.value;
   }
 
+  // In dev mode, mock the submission so the UI flow works without a backend.
+  // import.meta.env.DEV is replaced at build time with a constant boolean,
+  // so this branch never exists in production bundles. Skip in test mode
+  // so MSW handlers can intercept the real fetch.
+  if (import.meta.env.DEV && !import.meta.env.TEST) {
+    console.log("[FeedbackWidget] Dev mode — simulated submission:", postData);
+    return Promise.resolve({ ok: true } as Response);
+  }
+
   return fetch(config.value.apiUrl, {
     method: "POST",
     headers: {

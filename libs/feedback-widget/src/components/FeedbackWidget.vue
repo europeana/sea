@@ -3,30 +3,48 @@ import { computed, defineProps, provide, ref, watch } from "vue";
 
 import { createI18n } from "../utils/i18n";
 import * as messages from "../locales/index";
-import { configProps, type FeedbackWidgetConfig } from "../config";
+import type { FeedbackWidgetConfig } from "../config";
 import { configInjectionKey, i18nInjectionKey } from "../utils/injectionKeys";
 
 import FeedbackButton from "../components/FeedbackButton.vue";
 import FeedbackDialog from "../components/FeedbackDialog.vue";
 
-const props = defineProps(configProps);
+// Accept a shared reactive config object (dev mode) or individual props (production).
+const props = defineProps<{
+  apiUrl?: string;
+  fallbackLocale?: string;
+  faqUrl?: string | null;
+  locale?: string;
+  config?: FeedbackWidgetConfig;
+}>();
 
-const config = computed<FeedbackWidgetConfig>(() => ({
-  apiUrl: props.apiUrl,
-  fallbackLocale: props.fallbackLocale,
-  faqUrl: props.faqUrl,
-  locale: props.locale,
-}));
+const { config: sharedConfig } = props;
+
+// Prefer the shared reactive config when provided (dev mode), otherwise fall back
+// to individual props. This lets ConfigEditor and FeedbackWidget share one object.
+const liveConfig = computed<FeedbackWidgetConfig>(() => {
+  if (sharedConfig) {
+    return sharedConfig as unknown as FeedbackWidgetConfig;
+  }
+  return {
+    apiUrl: props.apiUrl,
+    fallbackLocale: props.fallbackLocale,
+    faqUrl: props.faqUrl,
+    locale: props.locale,
+  };
+});
+
+const resolvedConfig = liveConfig;
 
 const i18n = computed(() => {
   return createI18n({
-    locale: config.value.locale,
-    fallbackLocale: config.value.fallbackLocale,
+    locale: resolvedConfig.value.locale,
+    fallbackLocale: resolvedConfig.value.fallbackLocale,
     messages,
   });
 });
 
-provide(configInjectionKey, config);
+provide(configInjectionKey, resolvedConfig);
 provide(i18nInjectionKey, i18n);
 
 const showDialog = ref(false);

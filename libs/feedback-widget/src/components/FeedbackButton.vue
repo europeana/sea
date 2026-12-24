@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, inject, onMounted, onUnmounted, ref } from "vue";
-import feedbackIcon from "@europeana/style/img/icons/feedback.svg";
+import feedbackIcon from "@europeana/style/img/icons/feedback.svg?url";
 
 import { i18nInjectionKey } from "../utils/injectionKeys";
 

@@ -1,11 +1,11 @@
-# Europeana feedback widget
+# Europeana Feedback Widget
 
 Widget for sending feedback from, and about, [Europeana](https://www.europeana.eu/)
 websites.
 
 ## Usage
 
-### In an existing Vue 3 app
+### Vue 3 component
 
 Install the package:
 
@@ -13,26 +13,46 @@ Install the package:
 pnpm install --save @europeana/feedback-widget
 ```
 
-Import into your Vue component:
+Import the named export `FeedbackWidget` and its CSS into your component:
 
 ```vue
 <script setup>
-import EuropeanaFeedbackWidget from "@europeana/feedback-widget";
+import { FeedbackWidget } from "@europeana/feedback-widget";
 import "@europeana/feedback-widget/css";
 </script>
 ```
 
-Render:
+Render with configuration props:
 
-````vue
+```vue
 <template>
-  <EuropeanaFeedbackWidget />
+  <FeedbackWidget
+    api-url="https://your-feedback-api.example.com/submit"
+    fallback-locale="en"
+    faq-url="https://www.europeana.eu/faq"
+    locale="de"
+  />
 </template>
-``` ### Elsewhere To embed the feedback widget in your web page, add the
-stylesheet link, JS script, and a target element with id
-`europeana-feedback-widget`: ```html
+```
+
+#### Configuration props
+
+| Prop             | Type             | Default                | Description                                          |
+| ---------------- | ---------------- | ---------------------- | ---------------------------------------------------- |
+| `apiUrl`         | `string`         | `https://europeana.eu` | Endpoint to POST feedback payloads to.               |
+| `fallbackLocale` | `string`         | `en`                   | Fallback locale for translations.                    |
+| `faqUrl`         | `string \| null` | `null`                 | URL of the FAQ page (set to `null` or `""` to hide). |
+| `locale`         | `string`         | `en`                   | Locale for widget text.                              |
+
+### Standalone (non-Vue)
+
+To embed the widget in any HTML page without a build step, add the stylesheet,
+a Vue 3 script (the library externalises Vue), and a target element with id
+`europeana-feedback-widget`:
+
+```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <link
       rel="stylesheet"
@@ -42,14 +62,36 @@ stylesheet link, JS script, and a target element with id
   <body>
     <div id="europeana-feedback-widget"></div>
     <script
+      src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"
+      integrity="sha384-{{ replace with actual hash from dist }}"
+      crossorigin="anonymous"
+    ></script>
+    <script
       type="module"
-      src="https://cdn.jsdelivr.net/npm/@europeana/feedback-widget@0.5.5/dist/europeana-feedback-widget.app.js"
-      integrity="sha384-UvHCYiQv9oyoGG/2I7o9irop8Ts2OX37Egxxl6j+o6R+6N41+rbeOrTd0ZOIHnD7"
+      src="https://cdn.jsdelivr.net/npm/@europeana/feedback-widget@0.5.5/dist/europeana-feedback-widget.iife.js"
+      integrity="sha384-{{ replace with actual hash from dist }}"
+      crossorigin="anonymous"
     ></script>
   </body>
 </html>
-``` ## Development - Install: `pnpm install` - Run development server: `pnpm
-dev` - Test: `pnpm test` - Build library: `pnpm build` - Version library: `pnpm
-version patch` - Publish library to NPM: `pnpm publish --access public` ##
-License Licensed under the [EUPL v1.2](../../LICENSE.md).
-````
+```
+
+### TypeScript types
+
+The package ships a `FeedbackWidgetConfig` type:
+
+```ts
+import type { FeedbackWidgetConfig } from "@europeana/feedback-widget";
+```
+
+## Development
+
+- Install: `pnpm install`
+- Run dev server: `pnpm --filter @europeana/feedback-widget dev`
+- Test: `pnpm --filter @europeana/feedback-widget test`
+- Build library: `pnpm --filter @europeana/feedback-widget build`
+- Version: `pnpm --filter @europeana/feedback-widget version patch`
+
+## License
+
+Licensed under the [EUPL v1.2](../../LICENSE.md).
